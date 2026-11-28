@@ -1,0 +1,4 @@
+interface:
+  display_name: "/文案拆解"
+  short_description: "把文案汇总拆成开头钩子、产品信息、下单引导三类素材。"
+  default_prompt: "Use $copy-tag-decomposer to split 文案汇总.docx into 开头钩子, 产品信息, and 下单引导 folders with a decomposition report."

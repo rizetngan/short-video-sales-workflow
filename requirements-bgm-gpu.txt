@@ -1,0 +1,5 @@
+# Optional pure-video BGM removal environment.
+# Verified on Windows with Python 3.11, NVIDIA CUDA 12.4 and torch 2.5.1+cu124.
+audio-separator[gpu]==0.44.3
+onnxruntime-gpu==1.27.0
+torch==2.5.1+cu124

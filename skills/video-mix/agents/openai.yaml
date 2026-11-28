@@ -1,0 +1,6 @@
+interface:
+  display_name: "视频混剪"
+  short_description: "按成品文案混剪视频并自动铺设BGM"
+  default_prompt: "Use $video-mix to run /视频混剪 for a prepared workflow project."
+policy:
+  allow_implicit_invocation: true

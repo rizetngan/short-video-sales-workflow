@@ -1,0 +1,4 @@
+interface:
+  display_name: "/文案重构"
+  short_description: "按 Controller 当前阶段执行候选语义重构或终稿复核。"
+  default_prompt: "Use $copy-tag-recomposer for the current Controller task. Read its stage, load only the matching reference, and create only the declared stage artifacts."

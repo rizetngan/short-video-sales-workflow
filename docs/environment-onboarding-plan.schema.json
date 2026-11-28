@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Environment onboarding plan package",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "status", "attempt_id", "generated_at_utc", "repo_root", "repository_topology", "requested_bgm_mode", "release", "assets", "cache", "plan_context", "baseline", "wheelhouse", "gpu", "disk_drives", "deployment_request", "service_strategy", "acceptance", "failure_policy", "plan_sha256"],
+  "properties": {
+    "schema_version": {"const": "1.2"},
+    "status": {"const": "generated"},
+    "attempt_id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "generated_at_utc": {"type": "string"},
+    "repo_root": {"type": "string"},
+    "repository_topology": {"enum": ["shared_workspace", "local_replica"]},
+    "requested_bgm_mode": {"enum": ["Cpu", "Gpu", "Both"]},
+    "release": {"type": "object"},
+    "assets": {"type": "array", "minItems": 3},
+    "cache": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["modelscope", "bgm", "approval_state", "approval_reference"],
+      "properties": {
+        "modelscope": {"type": ["string", "null"]},
+        "bgm": {"type": "string"},
+        "approval_state": {"enum": ["declared_by_user", "pending_user_approval"]},
+        "approval_reference": {"type": ["string", "null"]}
+      }
+    },
+    "plan_context": {"type": "object"},
+    "baseline": {"type": "object"},
+    "wheelhouse": {"type": "object"},
+    "gpu": {"type": "object"},
+    "disk_drives": {"type": "array", "minItems": 1},
+    "deployment_request": {"type": "object"},
+    "service_strategy": {"const": "probe_existing_api_then_start_only_if_unreachable"},
+    "acceptance": {"type": "object"},
+    "failure_policy": {"const": "write_formal_failed_or_blocked_report_preserve_existing_environments_no_media"},
+    "plan_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+  }
+}

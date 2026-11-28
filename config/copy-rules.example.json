@@ -1,0 +1,19 @@
+{
+  "leading_noise": [
+    "[music]",
+    "[音乐]"
+  ],
+  "replacements": {
+    "便携水杯杯": "便携水杯"
+  },
+  "product_categories": [
+    {
+      "name": "水杯",
+      "keywords": [
+        "water-bottle",
+        "水杯"
+      ]
+    }
+  ],
+  "default_category": "商品文案"
+}

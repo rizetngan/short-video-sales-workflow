@@ -1,0 +1,1 @@
+Runtime downloads and generated environments are not committed. Install official Python 3.11 x64 or supply an approved portable interpreter, and use the pinned local SenseVoice API adapter under source/SenseVoice. See ../docs/INSTALLATION.md.

@@ -1,0 +1,20 @@
+{
+  "project_root": "",
+  "current_stage": "not_started",
+  "completed_stages": [],
+  "waiting_for_user": false,
+  "required_user_actions": [],
+  "next_stage": "preflight",
+  "artifacts": {
+    "clean_docx": "",
+    "recombined_docx": "",
+    "bridge_copy_list": "",
+    "material_root": "",
+    "bgm_dir": "",
+    "mix_log": ""
+  },
+  "bgm_status": "required",
+  "workflow_version": "3.1.0",
+  "workflow_spec_sha256": "",
+  "updated_at": ""
+}

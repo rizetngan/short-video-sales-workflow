@@ -1,0 +1,91 @@
+出单视频工作流 v5.2：Windows GPU 环境接入指令
+
+本文件用于新电脑接入、GPU 环境修复、SenseVoice 服务恢复和环境验收。环境接入不读取或处理任何媒体文件，不运行媒体工作流。
+
+## 1. 成功定义
+
+成功定义为 `scripts/doctor_gpu.ps1` 返回单行 JSON `status=passed`，并写入当前电脑的环境回执：
+
+```text
+日志/environment-gpu/<COMPUTERNAME>.json
+```
+
+回执必须包含当前工作流版本、Controller Python、SenseVoice GPU Python、BGM GPU Python、源码路径、两类模型缓存和本机 SenseVoice URL。目录存在、venv 名称、端口监听或 setup 命令退出都不是成功证据。
+
+## 2. 支持边界
+
+- Windows X64、NVIDIA GPU、本机 `http://127.0.0.1:<port>` SenseVoice。
+- 只部署 Controller、SenseVoice GPU 和 BGM GPU。
+- SenseVoice 源码优先使用 `portable/source/SenseVoice/`，其次使用仓库同级 `SenseVoice/`。
+- 缓存默认固定为 `$RepoRoot\.cache\modelscope` 与 `$RepoRoot\.cache\audio-separator-models`。
+- Controller、SenseVoice、BGM、缓存、FFmpeg 和项目日志均从当前电脑实际解析的 `$RepoRoot` 派生。
+- 禁止使用 Agent venv、未验证的 Python 或 CPU/remote fallback。
+
+公开版本要求使用本地磁盘上的独立代码副本。每台电脑必须独立执行本文件，不能复制其他电脑的 venv、缓存或回执。
+
+## 3. 接入前只读确认
+
+先解析当前电脑的仓库和可选路径。不要从历史截图、其他盘符或旧报告复制路径。
+
+```powershell
+$RepoRoot = (Resolve-Path -LiteralPath "<当前电脑挂载的拆解工作流根目录>").Path
+$PythonLauncher = '<已安装的官方 Python 3.11 x64 的 python.exe 绝对路径>'
+$PortableSenseVoice = Join-Path $RepoRoot 'portable\source\SenseVoice'
+$SiblingSenseVoice = Join-Path (Split-Path -Parent $RepoRoot) 'SenseVoice'
+$SenseVoiceRoot = @($PortableSenseVoice, $SiblingSenseVoice) |
+  Where-Object { Test-Path -LiteralPath (Join-Path $_ 'app.py') -PathType Leaf } |
+  Select-Object -First 1
+$ModelScopeCache = Join-Path $RepoRoot '.cache\modelscope'
+$BgmModelCache = Join-Path $RepoRoot '.cache\audio-separator-models'
+$SenseVoiceUrl = 'http://127.0.0.1:7860'
+
+if (-not (Test-Path -LiteralPath $PythonLauncher -PathType Leaf)) { throw "Missing approved Python 3.11: $PythonLauncher" }
+if (-not $SenseVoiceRoot) { throw 'Missing local SenseVoice source package with app.py.' }
+nvidia-smi
+Get-Command ffmpeg, ffprobe | Select-Object Name, Source
+```
+
+缺少 Python、GPU、FFmpeg、FFprobe 或 SenseVoice 源码时，停止并报告缺失项。不要改用未通过版本和隔离验证的 Python、Agent venv、CPU 或远程服务。
+
+## 4. 唯一接入链
+
+`setup_gpu.ps1` 创建或复用所需 GPU 环境、预热模型，并且只在本机 API 尚未通过时启动本机 SenseVoice。随后 `doctor_gpu.ps1` 用同一组路径验证完整运行能力并写回执。
+
+```powershell
+& "$RepoRoot\scripts\setup_gpu.ps1" `
+  -ProjectRoot $RepoRoot -PythonLauncher $PythonLauncher -SenseVoiceRoot $SenseVoiceRoot `
+  -ModelScopeCache $ModelScopeCache -BgmModelCache $BgmModelCache `
+  -SenseVoiceUrl $SenseVoiceUrl
+if ($LASTEXITCODE -ne 0) { throw 'GPU setup failed.' }
+
+$Doctor = & "$RepoRoot\scripts\doctor_gpu.ps1" `
+  -ProjectRoot $RepoRoot -SenseVoiceRoot $SenseVoiceRoot `
+  -ModelScopeCache $ModelScopeCache -BgmModelCache $BgmModelCache `
+  -SenseVoiceUrl $SenseVoiceUrl | Select-Object -Last 1 | ConvertFrom-Json
+if ($LASTEXITCODE -ne 0 -or $Doctor.status -ne 'passed') { throw 'GPU doctor failed.' }
+$ControllerPython = $Doctor.controller_python
+```
+
+Doctor 必须同时要求并验证：Controller、SenseVoice GPU、BGM GPU、固定 BGM 模型、CUDA/provider、SenseVoice API 与 Controller 运行时 doctor、FFmpeg/FFprobe、`libx264` 和 `aac`。
+
+## 5. 后续工作流入口
+
+正常媒体任务从当前电脑回执取得 Controller Python；仓库版本、源码、缓存、GPU 驱动、模型或环境路径变化后，先重新运行第 4 节 doctor，再开始媒体任务。
+
+```powershell
+$ReceiptPath = Join-Path $RepoRoot ('日志\environment-gpu\' + $env:COMPUTERNAME.ToLowerInvariant() + '.json')
+$Environment = Get-Content -LiteralPath $ReceiptPath -Raw -Encoding UTF8 | ConvertFrom-Json
+if ($Environment.status -ne 'passed') { throw 'Current host has no passed GPU environment receipt.' }
+$ControllerPython = $Environment.controller_python
+
+& $ControllerPython -B "$RepoRoot\scripts\run_workflow.py" --project "<独立视频项目根目录>"
+```
+
+媒体运行前 Controller 仍会检查本机 SenseVoice API。回执只定位已经验收的解释器和路径，不跳过运行时健康检查。
+
+## 6. 失败与边界
+
+- 失败只修复 Doctor JSON 指出的环节；保留已有环境、缓存、日志和媒体产物。
+- 不自动删除 venv、模型或缓存；不停止未知服务进程。
+- 接入期间不得运行转写、去 BGM、切片、混剪或真实媒体 smoke。
+- 接入完成后只报告：`status`、回执路径、Controller/SenseVoice/BGM Python、SenseVoice URL 和唯一下一步。

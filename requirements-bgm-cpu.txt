@@ -1,0 +1,5 @@
+# Optional CPU fallback for pure-video BGM removal.
+# Fully pinned versions verified together on Windows/Python 3.11.
+audio-separator==0.44.3
+onnxruntime==1.27.0
+torch==2.13.0

@@ -1,0 +1,209 @@
+{
+  "schema_version": "1.3",
+  "workflow_version": "5.2.0",
+  "default_policy": "fail-closed",
+  "agent_executor": {
+    "kind": "codex-cli",
+    "state_authority": "controller",
+    "worker_contract": "The worker creates only declared stage artifacts; the controller validates them and advances state."
+  },
+  "automatic_states": ["copy-decompose", "video-split", "candidate-recompose", "candidate-finalize", "final-semantic-review", "video-mix"],
+  "user_gate_stages": ["waiting-for-bridge-count", "waiting-for-bridge-and-final-word"],
+  "material_root": "素材",
+  "required_execution_log": "日志/workflow_execution.jsonl",
+  "environment": {
+    "controller_python": ">=3.11,<3.12",
+    "pip_version": "26.1.2",
+    "supported_architectures": ["X64"],
+    "minimum_free_disk_gib": 5,
+    "disk_requirements_gib": {
+      "controller_create": 2,
+      "sensevoice_create": 10,
+      "sensevoice_model_cache": 5,
+      "bgm_gpu_create": 10,
+      "bgm_model_cache": 3
+    },
+    "ffmpeg_required_encoders": ["libx264", "aac"],
+    "core_packages": {"python-docx": "1.2.0", "gradio_client": "2.5.0"},
+    "sensevoice": {
+      "default_profile": "local",
+      "default_mode": "Gpu",
+      "default_api_url": "http://127.0.0.1:7860",
+      "api_name": "/transcribe",
+      "packages": {
+        "funasr": "1.3.14",
+        "gradio": "6.19.0",
+        "gradio_client": "2.5.0",
+        "librosa": "0.11.0",
+        "modelscope": "1.38.1",
+        "sentencepiece": "0.2.1",
+        "soundfile": "0.14.0",
+        "torch": "2.5.1",
+        "torchaudio": "2.5.1"
+      },
+      "models": {
+        "iic/SenseVoiceSmall": {
+          "revision": "master",
+          "marker": "model.pt",
+          "bytes": 936291369,
+          "sha256": "833ca2dcfdf8ec91bd4f31cfac36d6124e0c459074d5e909aec9cabe6204a3ea"
+        },
+        "iic/speech_fsmn_vad_zh-cn-16k-common-pytorch": {
+          "revision": "master",
+          "marker": "model.pt",
+          "bytes": 1721366,
+          "sha256": "b3be75be477f0780277f3bae0fe489f48718f585f3a6e45d7dd1fbb1a4255fc5"
+        }
+      },
+      "api_contract": {
+        "gradio_version": "6.19.0",
+        "parameter_names": ["files", "language", "keep_tags", "enable_diarization", "include_speaker", "custom_dir", "export_formats"],
+        "parameter_components": ["File", "Dropdown", "Checkbox", "Checkbox", "Checkbox", "Textbox", "Checkboxgroup"],
+        "required_parameters": ["files"],
+        "parameter_defaults": {
+          "language": "auto",
+          "keep_tags": false,
+          "enable_diarization": false,
+          "include_speaker": false,
+          "custom_dir": "",
+          "export_formats": ["txt", "ts", "srt"]
+        },
+        "language_choices": ["auto", "zh", "en", "yue", "ja", "ko"],
+        "export_format_choices": ["txt", "ts", "srt"],
+        "return_components": ["Textbox", "Textbox", "Textbox", "File", "File", "File", "Checkboxgroup"],
+        "return_labels": ["转写结果 (纯文本)", "转写结果 (带时间戳)", "SRT 字幕内容", "下载纯文本文件（ZIP 压缩包及独立 TXT 文件）", "下载时间戳文本文件（ZIP 压缩包及独立 TXT 文件）", "下载 SRT 字幕文件（ZIP 压缩包及独立 SRT 文件）", "可供选择的生成文件"],
+        "return_python_types": ["str", "str", "str", "list[filepath]", "list[filepath]", "list[filepath]", "list[Literal[]]"],
+        "api_visibility": "public"
+      },
+      "language": "auto",
+      "exports": ["txt", "srt"],
+      "retry_count": 3,
+      "overwrite_policy": "reuse-complete-pairs; reject-partial-pairs"
+    },
+    "bgm_gpu": {"audio-separator": "0.44.3", "onnxruntime-gpu": "1.27.0", "torch": "2.5.1+cu124"},
+    "gpu_policy": "require CUDAExecutionProvider",
+    "bgm_model": "model_bs_roformer_ep_317_sdr_12.9755.ckpt",
+    "bgm_model_bytes": 639331213,
+    "bgm_model_sha256": "5b84f37e8d444c8cb30c79d77f613a41c05868ff9c9ac6c7049c00aefae115aa",
+    "bgm_model_cache_default": ".cache/audio-separator-models",
+    "model_policy": "controller passes this exact model filename; model cache must be warmed and recorded by doctor"
+  },
+  "state_transitions": {
+    "not_started": ["transcription"],
+    "transcription": ["preflight"],
+    "preflight": ["copy-cleaning"],
+    "copy-cleaning": ["preroll-extract"],
+    "preroll-extract": ["remove-bgm"],
+    "remove-bgm": ["copy-decompose"],
+    "copy-decompose": ["video-split"],
+    "video-split": ["candidate-recompose"],
+    "candidate-recompose": ["candidate-finalize"],
+    "candidate-finalize": ["waiting-for-bridge-count"],
+    "waiting-for-bridge-count": ["candidate-recompose", "waiting-for-bridge-and-final-word"],
+    "waiting-for-bridge-and-final-word": ["final-semantic-review", "candidate-recompose"],
+    "final-semantic-review": ["video-mix"],
+    "video-mix": ["done"],
+    "done": ["not_started"]
+  },
+  "actions": {
+    "automatic": {"from_stages": ["not_started", "transcription", "preflight", "copy-cleaning", "preroll-extract", "remove-bgm", "copy-decompose", "candidate-recompose", "video-split", "candidate-finalize", "final-semantic-review", "done"]},
+    "resume-candidate": {"from_stages": ["video-split"]},
+    "reopen-candidate-recompose": {"from_stages": ["waiting-for-bridge-count", "waiting-for-bridge-and-final-word"]},
+    "bridge-selection": {"from_stages": ["waiting-for-bridge-count"]},
+    "prepare-final-review": {"from_stages": ["waiting-for-bridge-and-final-word"]},
+    "mix": {"from_stages": ["video-mix"]},
+    "migrate-cumulative-library": {"from_stages": ["not_started", "transcription", "preflight", "copy-cleaning", "preroll-extract", "remove-bgm", "copy-decompose", "video-split", "candidate-recompose", "candidate-finalize", "waiting-for-bridge-count", "waiting-for-bridge-and-final-word", "final-semantic-review", "video-mix", "done"]},
+    "recompute-capacity": {"from_stages": ["candidate-finalize", "waiting-for-bridge-count", "waiting-for-bridge-and-final-word"]},
+    "abandon-selection": {"from_stages": ["not_started", "transcription", "preflight", "copy-cleaning", "preroll-extract", "remove-bgm", "copy-decompose", "video-split", "candidate-recompose", "candidate-finalize", "waiting-for-bridge-count", "waiting-for-bridge-and-final-word", "final-semantic-review", "video-mix", "done"]}
+  },
+  "stages": {
+    "transcription": {
+      "executor": "controller",
+      "inputs": ["输入/视频"],
+      "outputs": ["输入/srt", "输入/纯文本", "日志/transcription_report.json"],
+      "validator": "paired_transcripts_and_valid_srt"
+    },
+    "preflight": {
+      "executor": "controller",
+      "inputs": ["输入/视频", "输入/srt", "输入/纯文本", "日志/transcription_report.json"],
+      "outputs": ["工作区", "日志", "素材"],
+      "validator": "preflight"
+    },
+    "copy-cleaning": {
+      "executor": "controller",
+      "skill": "/文案清洗",
+      "inputs": ["输入/纯文本"],
+      "outputs": ["工作区/文案汇总.docx"],
+      "validator": "clean_docx_exists"
+    },
+    "preroll-extract": {
+      "executor": "controller",
+      "skill": "/前贴截取",
+      "inputs": ["输入/视频", "输入/srt", "工作区/文案汇总.docx"],
+      "outputs": ["素材/前贴", "工作区/.cache/纯视频"],
+      "validator": "paired_pure_video_srt"
+    },
+    "remove-bgm": {
+      "executor": "controller",
+      "skill": "/去除BGM",
+      "inputs": ["工作区/.cache/纯视频"],
+      "outputs": ["工作区/.cache/纯视频_去BGM"],
+      "validator": "paired_no_bgm_video_srt"
+    },
+    "copy-decompose": {
+      "executor": "agent",
+      "skill": "/文案拆解",
+      "inputs": ["工作区/文案汇总.docx"],
+      "outputs": ["素材/开头钩子", "素材/产品信息", "素材/下单引导", "工作区/文案拆解报告.md", "工作区/文案拆解来源映射.json"],
+      "validator": "validate_decompose",
+      "forbidden": ["生成候选", "生成最终Word", "进入视频拆碎", "修改工作流文件"]
+    },
+    "candidate-recompose": {
+      "executor": "agent",
+      "skill": "/文案重构",
+      "inputs": ["工作区/累计素材库/重构输入快照.json"],
+      "outputs": ["工作区/语义组合图.json", "工作区/重组说明与标签记录.md"],
+      "validator": "validate_candidates_with_coverage_audit",
+      "coverage_requirements": ["逐项 K→P 单一 relationship 判断", "每个 K→P 引用当前 Hook 与产品原文", "Hook 两两不重复/冲突台账", "1至3个Hook有序排列", "仅最后一个Hook裁决K→P", "标签仅作辅助召回与审计", "仅 bridge 关系生成一个最终 Bridge", "逐项 P→CTA 评分", "模型只输出语义图", "全部合格路径与零桥接汇总由 controller 派生"],
+      "forbidden": ["生成最终Word", "跳过桥接容量表", "修改媒体产物", "修改工作流文件"]
+    },
+    "video-split": {
+      "executor": "controller",
+      "skill": "/视频拆碎",
+      "inputs": ["工作区/.cache/纯视频_去BGM", "素材/开头钩子", "素材/产品信息", "素材/下单引导", "工作区/文案拆解来源映射.json"],
+      "outputs": ["素材/开头钩子", "素材/产品信息", "素材/下单引导", "工作区/本批素材索引.json", "工作区/素材索引.json", "工作区/累计素材库/重构输入快照.json"],
+      "validator": "publish_cumulative_materials"
+    },
+    "candidate-finalize": {
+      "executor": "controller",
+      "inputs": ["工作区/重组候选计划.json", "工作区/累计素材库/重构输入快照.json"],
+      "outputs": ["工作区/桥接容量表.md", "工作区/累计素材库/历史去重报告.json"],
+      "validator": "validate_candidates_and_history_deduplicate"
+    },
+    "bridge-selection": {
+      "executor": "controller",
+      "inputs": ["工作区/桥接容量表.md", "用户桥接数量", "用户原文确认"],
+      "outputs": ["工作区/桥接选择授权.json", "工作区/重组文案成品.docx", "工作区/重组文案来源映射.json", "工作区/桥接文案清单.md"],
+      "validator": "bridge_selection_outputs"
+    },
+    "final-semantic-review": {
+      "executor": "agent",
+      "skill": "/文案重构",
+      "inputs": ["工作区/重组文案成品.docx", "工作区/素材索引.json", "素材/桥接视频", "素材/BGM"],
+      "outputs": ["工作区/终稿语义复核.md"],
+      "validator": "validate_final_semantic_review",
+      "forbidden": ["覆盖用户Word", "修改来源映射", "直接混剪", "修改工作流文件"]
+    },
+    "video-mix": {
+      "executor": "controller",
+      "skill": "/视频混剪",
+      "inputs": ["工作区/重组文案成品.docx", "工作区/终稿语义复核.md", "工作区/素材索引.json", "素材/桥接视频", "素材/BGM"],
+      "outputs": ["工作区/最终混剪执行配方.json", "工作区/最终混剪校验报告.md", "素材/成片", "日志/mix_log.txt"],
+      "validator": "final_mix_outputs"
+    }
+  },
+  "final_review": {
+    "required_word_hash_label": "终稿 SHA-256：",
+    "required_workflow_version_label": "工作流版本："
+  }
+}

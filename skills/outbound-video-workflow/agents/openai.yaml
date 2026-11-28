@@ -1,0 +1,6 @@
+interface:
+  display_name: "出单视频工作流"
+  short_description: "自动调度出单视频清洗拆解切片混剪流程"
+  default_prompt: "Use $outbound-video-workflow to start /出单视频工作流."
+policy:
+  allow_implicit_invocation: true

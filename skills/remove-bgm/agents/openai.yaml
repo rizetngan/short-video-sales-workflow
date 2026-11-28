@@ -1,0 +1,6 @@
+interface:
+  display_name: "去除BGM"
+  short_description: "批量去除纯视频背景音乐并保留字幕"
+  default_prompt: "Use $remove-bgm to run /去除BGM on pure video materials."
+policy:
+  allow_implicit_invocation: true

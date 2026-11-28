@@ -1,0 +1,32 @@
+name: Windows controller tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          architecture: x64
+      - name: Create isolated controller environment
+        shell: pwsh
+        run: |
+          python -m venv .venv-controller
+          .\.venv-controller\Scripts\python.exe -m pip install --require-hashes --only-binary=:all: -r requirements-core.lock.txt
+          .\.venv-controller\Scripts\python.exe -m pip uninstall -y setuptools
+          .\.venv-controller\Scripts\python.exe -m pip check
+      - name: Verify locked wheelhouse
+        shell: pwsh
+        run: |
+          .\.venv-controller\Scripts\python.exe -B scripts/verify_sensevoice_wheelhouse.py --repo-root .
+      - name: Controller contract tests
+        shell: pwsh
+        env:
+          PYTHONIOENCODING: utf-8
+        run: |
+          .\.venv-controller\Scripts\python.exe -B scripts/run_tests_json.py --start-directory tests

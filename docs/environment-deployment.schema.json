@@ -1,0 +1,365 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/schemas/environment-deployment-v2.1.json",
+  "title": "Environment onboarding report staging contract v2.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "attempt_id", "deployment_profile", "status",
+    "started_at_utc", "completed_at_utc", "repo_root", "launcher",
+    "workflow", "host", "sensevoice", "resources", "plan_hashes",
+    "plan_context_sha256", "steps", "environments", "operations",
+    "doctor", "tests", "failure", "next_action"
+  ],
+  "properties": {
+    "schema_version": {"const": "2.1"},
+    "attempt_id": {"$ref": "#/$defs/attemptId"},
+    "deployment_profile": {"const": "environment-onboarding"},
+    "status": {"enum": ["passed", "failed", "blocked"]},
+    "started_at_utc": {"$ref": "#/$defs/timestamp"},
+    "completed_at_utc": {"$ref": "#/$defs/timestamp"},
+    "repo_root": {"type": "string", "minLength": 3},
+    "launcher": {"type": "string", "pattern": "(?i)python\\.exe$"},
+    "workflow": {"$ref": "#/$defs/workflow"},
+    "host": {"$ref": "#/$defs/host"},
+    "sensevoice": {"$ref": "#/$defs/sensevoice"},
+    "resources": {"$ref": "#/$defs/resources"},
+    "plan_hashes": {
+      "type": "object",
+      "propertyNames": {"type": "string", "minLength": 1},
+      "additionalProperties": {"$ref": "#/$defs/sha256"}
+    },
+    "plan_context_sha256": {"$ref": "#/$defs/nullableSha256"},
+    "steps": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/step"}},
+    "environments": {"$ref": "#/$defs/environments"},
+    "operations": {"$ref": "#/$defs/operations"},
+    "doctor": {"$ref": "#/$defs/doctorWrapper"},
+    "tests": {"$ref": "#/$defs/tests"},
+    "failure": {
+      "oneOf": [
+        {"type": "null"},
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["stage", "error_code", "summary"],
+          "properties": {
+            "stage": {"type": "string", "minLength": 1},
+            "error_code": {"type": "string", "minLength": 1},
+            "summary": {"type": "string", "minLength": 1}
+          }
+        }
+      ]
+    },
+    "next_action": {"type": "string"}
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "nullableSha256": {"oneOf": [{"$ref": "#/$defs/sha256"}, {"type": "null"}]},
+    "attemptId": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "timestamp": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,6})?Z$"
+    },
+    "workflow": {
+      "type": "object", "additionalProperties": false,
+      "required": ["version", "spec_sha256", "access_instruction_sha256"],
+      "properties": {
+        "version": {"type": "string", "minLength": 1},
+        "spec_sha256": {"$ref": "#/$defs/sha256"},
+        "access_instruction_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "host": {
+      "type": "object", "additionalProperties": false,
+      "required": ["computer_name", "os", "architecture", "powershell_version", "fingerprint_sha256"],
+      "properties": {
+        "computer_name": {"type": "string", "minLength": 1},
+        "os": {"type": "string", "minLength": 1},
+        "architecture": {"const": "X64"},
+        "powershell_version": {"type": "string", "minLength": 1},
+        "fingerprint_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "sensevoice": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "profile", "root", "api_url", "requested_mode", "local_runtime_ready",
+        "local_runtime_mode", "service_mode", "service_origin",
+        "api_contract_sha256", "process_id"
+      ],
+      "properties": {
+        "profile": {"enum": ["local", "remote"]},
+        "root": {"type": ["string", "null"]},
+        "api_url": {"type": "string", "pattern": "^https?://"},
+        "requested_mode": {"enum": ["Gpu", "Cpu", "not_applicable"]},
+        "local_runtime_ready": {"type": "boolean"},
+        "local_runtime_mode": {"enum": ["gpu", "cpu", "unknown", "unavailable", "not_applicable"]},
+        "service_mode": {"enum": ["gpu", "cpu", "unknown", "remote"]},
+        "service_origin": {"enum": ["preexisting", "started_by_attempt", "unavailable", "unknown", "remote"]},
+        "api_contract_sha256": {"$ref": "#/$defs/nullableSha256"},
+        "process_id": {"type": ["integer", "null"], "minimum": 1}
+      }
+    },
+    "diskDrive": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "drive", "free_before_gib", "free_after_gib", "required_gib",
+        "reserve_gib", "requirement_keys", "purposes", "paths", "status"
+      ],
+      "properties": {
+        "drive": {"type": "string", "minLength": 2},
+        "free_before_gib": {"type": "number", "minimum": 0},
+        "free_after_gib": {"type": "number", "minimum": 0},
+        "required_gib": {"type": "number", "minimum": 0},
+        "reserve_gib": {"type": "number", "minimum": 5},
+        "requirement_keys": {
+          "type": "array", "uniqueItems": true,
+          "items": {"enum": [
+            "controller_create", "sensevoice_create", "sensevoice_model_cache",
+            "bgm_gpu_create", "bgm_cpu_create", "bgm_model_cache"
+          ]}
+        },
+        "purposes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "paths": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 3}},
+        "status": {"enum": ["passed", "failed"]}
+      }
+    },
+    "resources": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "disk_drives", "write_probe", "network_required", "network_result",
+        "network_evidence", "dependency_source", "gpu"
+      ],
+      "properties": {
+        "disk_drives": {"type": "array", "items": {"$ref": "#/$defs/diskDrive"}},
+        "write_probe": {
+          "type": "object", "additionalProperties": false,
+          "required": ["repo_root", "sensevoice_root"],
+          "properties": {
+            "repo_root": {"enum": ["passed", "failed", "not_run"]},
+            "sensevoice_root": {"enum": ["passed", "failed", "not_run", "not_applicable"]}
+          }
+        },
+        "network_required": {"type": "boolean"},
+        "network_result": {"enum": ["passed", "failed", "not_checked", "not_required"]},
+        "network_evidence": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["name", "target", "status"],
+            "properties": {
+              "name": {"type": "string", "minLength": 1},
+              "target": {"type": "string", "pattern": "^https?://"},
+              "status": {"enum": ["passed", "failed"]}
+            }
+          }
+        },
+        "dependency_source": {"enum": ["network", "offline_cache", "reused_only"]},
+        "gpu": {
+          "type": "object", "additionalProperties": false,
+          "required": ["required", "result", "nvidia_smi", "device", "driver_version"],
+          "properties": {
+            "required": {"type": "boolean"},
+            "result": {"enum": ["passed", "failed", "not_checked", "not_required"]},
+            "nvidia_smi": {"enum": ["passed", "failed", "not_checked", "not_required"]},
+            "device": {"type": ["string", "null"]},
+            "driver_version": {"type": ["string", "null"]}
+          }
+        }
+      }
+    },
+    "environment": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "python", "probe", "action"],
+      "properties": {
+        "path": {"type": "string", "minLength": 3},
+        "python": {"type": "string", "pattern": "(?i)python\\.exe$"},
+        "probe": {"type": "object"},
+        "action": {"enum": ["reused_ready", "create", "create_recovery", "reused_and_warmed_model"]}
+      }
+    },
+    "environments": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "controller": {"oneOf": [{"$ref": "#/$defs/environment"}, {"type": "null"}]},
+        "sensevoice": {"oneOf": [{"$ref": "#/$defs/environment"}, {"type": "null"}]},
+        "bgm_gpu": {"oneOf": [{"$ref": "#/$defs/environment"}, {"type": "null"}]},
+        "bgm_cpu": {"oneOf": [{"$ref": "#/$defs/environment"}, {"type": "null"}]},
+        "selected_bgm": {"enum": ["gpu", "cpu", null]}
+      }
+    },
+    "operation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["attempt_id", "exit_code", "status", "result"],
+      "properties": {
+        "attempt_id": {"$ref": "#/$defs/attemptId"},
+        "exit_code": {"type": "integer", "minimum": 0},
+        "status": {"enum": ["passed", "failed", "blocked", "no_changes", "already_running", "started"]},
+        "result": {
+          "type": "object", "required": ["attempt_id", "status"],
+          "properties": {
+            "attempt_id": {"$ref": "#/$defs/attemptId"},
+            "status": {"enum": ["passed", "failed", "blocked", "no_changes", "already_running", "started"]}
+          }
+        }
+      }
+    },
+    "operations": {
+      "type": "object", "additionalProperties": false,
+      "required": ["bootstrap", "sensevoice_start"],
+      "properties": {
+        "bootstrap": {"oneOf": [{"$ref": "#/$defs/operation"}, {"type": "null"}]},
+        "sensevoice_start": {"oneOf": [{"$ref": "#/$defs/operation"}, {"type": "null"}]}
+      }
+    },
+    "doctorResult": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "schema_version", "attempt_id", "timestamp_utc", "project_root",
+        "environment_root", "workflow_version", "workflow_spec_sha256",
+        "sensevoice_profile", "sensevoice_mode", "sensevoice_url",
+        "modelscope_cache", "bgm_model_cache", "acceptance_mode",
+        "acceptance_eligible", "requirements", "overall", "selected", "checks", "next_action"
+      ],
+      "properties": {
+        "schema_version": {"const": "2.0"},
+        "attempt_id": {"$ref": "#/$defs/attemptId"},
+        "timestamp_utc": {"$ref": "#/$defs/timestamp"},
+        "project_root": {"type": "string"},
+        "environment_root": {"type": "string"},
+        "workflow_version": {"type": "string"},
+        "workflow_spec_sha256": {"$ref": "#/$defs/sha256"},
+        "sensevoice_profile": {"enum": ["local", "remote"]},
+        "sensevoice_mode": {"enum": ["Gpu", "Cpu", "Any"]},
+        "sensevoice_url": {"type": "string"},
+        "modelscope_cache": {"type": ["string", "null"]},
+        "bgm_model_cache": {"type": ["string", "null"]},
+        "acceptance_mode": {"enum": ["strict", "read_only_baseline"]},
+        "acceptance_eligible": {"type": "boolean"},
+        "requirements": {
+          "type": "object", "additionalProperties": false,
+          "required": ["require_sensevoice", "require_bgm", "bgm_mode", "no_write_probe", "allow_system_python"],
+          "properties": {
+            "require_sensevoice": {"type": "boolean"},
+            "require_bgm": {"type": "boolean"},
+            "bgm_mode": {"enum": ["Any", "Cpu", "Gpu", "Both"]},
+            "no_write_probe": {"type": "boolean"},
+            "allow_system_python": {"type": "boolean"}
+          }
+        },
+        "overall": {"enum": ["pass", "warn", "fail"]},
+        "selected": {
+          "type": "object", "additionalProperties": false,
+          "required": ["controller_python", "sensevoice_python", "bgm_gpu_python", "bgm_cpu_python", "bgm_python", "api_contract_sha256"],
+          "properties": {
+            "controller_python": {"type": ["string", "null"]},
+            "sensevoice_python": {"type": ["string", "null"]},
+            "bgm_gpu_python": {"type": ["string", "null"]},
+            "bgm_cpu_python": {"type": ["string", "null"]},
+            "bgm_python": {"type": ["string", "null"]},
+            "api_contract_sha256": {"$ref": "#/$defs/nullableSha256"}
+          }
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["name", "status", "detail"],
+            "properties": {
+              "name": {"type": "string"},
+              "status": {"enum": ["pass", "warn", "fail", "skip"]},
+              "detail": {}
+            }
+          }
+        },
+        "next_action": {"type": "string"}
+      }
+    },
+    "doctorWrapper": {
+      "type": "object", "additionalProperties": false,
+      "required": ["overall", "exit_code", "result"],
+      "properties": {
+        "overall": {"enum": ["pass", "warn", "fail", "not_run"]},
+        "exit_code": {"type": ["integer", "null"]},
+        "result": {"oneOf": [{"$ref": "#/$defs/doctorResult"}, {"$ref": "#/$defs/doctorException"}, {"type": "null"}]}
+      }
+    },
+    "doctorException": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "attempt_id", "timestamp_utc", "overall", "error_code", "error", "checks", "next_action"],
+      "properties": {
+        "schema_version": {"const": "2.0"},
+        "attempt_id": {"$ref": "#/$defs/attemptId"},
+        "timestamp_utc": {"$ref": "#/$defs/timestamp"},
+        "overall": {"const": "fail"},
+        "error_code": {"type": "string", "minLength": 1},
+        "error": {"type": "string", "minLength": 1},
+        "checks": {"type": "array"},
+        "next_action": {"type": "string", "minLength": 1}
+      }
+    },
+    "tests": {
+      "type": "object", "additionalProperties": false,
+      "required": ["passed", "failed", "skipped", "exit_code"],
+      "properties": {
+        "passed": {"type": "integer", "minimum": 0},
+        "failed": {"type": "integer", "minimum": 0},
+        "skipped": {"type": "integer", "minimum": 0},
+        "exit_code": {"type": ["integer", "null"]}
+      }
+    },
+    "step": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "status", "exit_code"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "status": {"enum": ["passed", "failed", "blocked", "skipped", "not_run", "observed"]},
+        "exit_code": {"type": ["integer", "null"]},
+        "summary": {"type": "string"},
+        "result": {"$ref": "#/$defs/doctorResult"}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "passed"}}},
+      "then": {
+        "properties": {
+          "plan_context_sha256": {"$ref": "#/$defs/sha256"},
+          "failure": {"type": "null"},
+          "next_action": {"const": "none"},
+          "resources": {"properties": {"disk_drives": {"minItems": 1}}},
+          "doctor": {
+            "properties": {
+              "overall": {"const": "pass"}, "exit_code": {"const": 0},
+              "result": {"$ref": "#/$defs/doctorResult"}
+            }
+          },
+          "tests": {
+            "properties": {
+              "passed": {"minimum": 1}, "failed": {"const": 0}, "exit_code": {"const": 0}
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "failure": {"type": "object"},
+          "next_action": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    {
+      "if": {"properties": {"sensevoice": {"properties": {"profile": {"const": "remote"}}}}},
+      "then": {"properties": {"operations": {"properties": {"sensevoice_start": {"type": "null"}}}}}
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {"const": "passed"},
+          "sensevoice": {"properties": {"profile": {"const": "local"}}}
+        }
+      },
+      "then": {"properties": {"operations": {"properties": {"sensevoice_start": {"$ref": "#/$defs/operation"}}}}}
+    }
+  ]
+}
