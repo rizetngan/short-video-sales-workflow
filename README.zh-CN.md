@@ -4,7 +4,7 @@
 
 面向电商团队的本地优先 Windows GPU 工作流。它不是随机拼接素材，而是围绕字幕证据、Hook / Product / CTA 语义拆解、素材复用、人工审稿和确定性混剪建立一条可重复执行的生产链路。
 
-[English README](README.md) · [v5.2.0 正式发布](https://github.com/rizetngan/short-video-sales-workflow/releases/tag/v5.2.0) · [技术架构](docs/ARCHITECTURE.md) · [安装说明](docs/INSTALLATION.md) · [规则配置](docs/CONFIGURATION.md)
+[English README](README.md) · [![许可证：MPL-2.0](https://img.shields.io/badge/License-MPL--2.0-blue.svg)](LICENSE) · [v5.2.0 正式发布](https://github.com/rizetngan/short-video-sales-workflow/releases/tag/v5.2.0) · [技术架构](docs/ARCHITECTURE.md) · [安装说明](docs/INSTALLATION.md) · [规则配置](docs/CONFIGURATION.md)
 
 ![出单视频智能工作流生产架构图](docs/short-video-production-flow.svg)
 
@@ -130,4 +130,4 @@ v5.2.0 已作为正式公开版本发布。生产硬件验收与当前验证范�
 
 ## 开源协议
 
-MIT，详见 [LICENSE](LICENSE)。
+本项目第一方源代码、脚本、工作流定义和配置采用 [MPL-2.0](LICENSE)，原创文档文字与说明性流程图采用 [CC BY 4.0](CONTENT-LICENSE)。第三方 wheel、模型权重、FFmpeg、Python 运行时、源视频和音乐仍遵循各自授权，详见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。v5.2.0 Release 及此前 Tag 仍按原 Apache-2.0 条款授权。
