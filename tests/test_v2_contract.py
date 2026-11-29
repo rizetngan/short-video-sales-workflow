@@ -267,7 +267,7 @@ class V2ContractTests(unittest.TestCase):
     def test_environment_gate_uses_repository_modelscope_cache(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            self.assertEqual(environment_gate._modelscope_cache(root), root / ".cache" / "modelscope")
+            self.assertEqual(environment_gate._modelscope_cache(root), root.resolve() / ".cache" / "modelscope")
 
     def test_gpu_onboarding_scripts_share_cache_and_receipt_contract(self):
         setup = (ROOT / "scripts" / "setup_gpu.ps1").read_text(encoding="utf-8-sig")
