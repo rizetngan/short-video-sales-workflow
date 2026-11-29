@@ -15,9 +15,9 @@ A local-first Windows GPU workflow for e-commerce teams: transcribe, decompose, 
 
 Interactive sample clip selection, bridge budget, review and JSON manifest export; no GPU, live video or FFmpeg processing.
 
-[Demo source](demo/index.html) · [Pages deployment status](https://github.com/rizetngan/short-video-sales-workflow/actions/workflows/demo-pages.yml)
+[**Live Demo**](https://rizetngan.github.io/short-video-sales-workflow/) · [Demo source](demo/index.html) · [Pages deployment status](https://github.com/rizetngan/short-video-sales-workflow/actions/workflows/demo-pages.yml)
 
-To try locally, download the repository and open `demo/index.html` in a modern browser. For online publishing, select GitHub Actions under Settings → Pages; the deployment job provides the live URL after success.
+To try locally, download the repository and open `demo/index.html` in a modern browser. The demo is published through GitHub Pages using GitHub Actions.
 
 
 ## Why this is different
