@@ -81,3 +81,7 @@
 - 删除目录前必须使用 `Test-Path`、`Resolve-Path` 和工作区前缀校验；通过后使用 `Remove-Item -LiteralPath <resolved-path> -Recurse -Force`，不拼接字符串命令。
 - 如果 PowerShell 语法不确定，先运行无副作用的最小验证，例如打印数组元素、`Test-Path`、`Get-Item`、`Get-Process`，确认写法正确后再执行有副作用命令。
 - 对后台进程操作时，先用 `Get-CimInstance Win32_Process` 输出 `ProcessId/Name/CommandLine`，再按确认过的 `ProcessId` 逐个处理，避免误杀无关进程。
+
+## Release checks
+
+At the start of a new work session, run `python scripts/release_update.py --check` once if Python is available. If Python is absent, read the official public latest release page instead. An unavailable check never blocks normal work. Show the installed and latest versions when an update exists; ask the user before applying. Only after explicit approval, and when no workflow is running, run `python scripts/release_update.py --apply vX.Y.Z` using the exact approved tag. Never run reset, force checkout, stash, or overwrite project/user files to make an update succeed. If blocked, continue on the current version or review the release in a separate checkout. Restart the agent session after updating.

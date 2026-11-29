@@ -1,3 +1,8 @@
+## 5.3.0
+
+- Add user-approved stable workflow release checks and protected fast-forward updates.
+- Preserve local workspaces, credentials, outputs and custom knowledge.
+
 # Changelog
 
 ## 5.2.0 — first public release candidate

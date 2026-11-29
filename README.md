@@ -4,11 +4,11 @@
 
 A local-first Windows GPU workflow for e-commerce teams: transcribe, decompose, reuse and recompose existing video material under a controller-managed Agent pipeline.
 
-[中文说明](README.zh-CN.md) · [![License: MPL-2.0](https://img.shields.io/badge/License-MPL--2.0-blue.svg)](LICENSE) · [Release v5.2.0](https://github.com/rizetngan/short-video-sales-workflow/releases/tag/v5.2.0) · [Architecture](docs/ARCHITECTURE.md) · [Installation](docs/INSTALLATION.md) · [Configuration](docs/CONFIGURATION.md)
+[中文说明](README.zh-CN.md) · [![License: MPL-2.0](https://img.shields.io/badge/License-MPL--2.0-blue.svg)](LICENSE) · [Release v5.3.0](https://github.com/rizetngan/short-video-sales-workflow/releases/tag/v5.3.0) · [Architecture](docs/ARCHITECTURE.md) · [Installation](docs/INSTALLATION.md) · [Configuration](docs/CONFIGURATION.md)
 
 ![Short Video Sales Workflow architecture](docs/short-video-production-flow.svg)
 
-> Version 5.2.0. Production hardware acceptance is confirmed by the project maintainer; see [validation](docs/VALIDATION.md).
+> Release 5.3.0. The existing 5.2.0 execution contract is retained; see [prior hardware validation](docs/VALIDATION.md). No new manual acceptance was performed.
 
 ## Why this is different
 
@@ -86,3 +86,7 @@ See [validation status](docs/VALIDATION.md), [third-party notices](THIRD_PARTY_N
 ## License
 
 First-party source code, scripts, workflow definitions and configuration are licensed under [MPL-2.0](LICENSE). Original documentation text and explanatory diagrams are licensed under [CC BY 4.0](CONTENT-LICENSE). Third-party wheels, model weights, FFmpeg, Python runtime, source footage and music remain under their respective terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Release v5.2.0 and earlier tags retain their original Apache-2.0 terms.
+
+## Workflow updates
+
+The agent checks for new stable releases once at session start. Manual check: `python scripts/release_update.py --check`. After explicit approval, use `python scripts/release_update.py --apply vX.Y.Z` with the exact displayed tag. Official Git clones use fast-forward only; edited tracked files, forks, template copies, protected paths and divergent histories are not overwritten. If blocked, review the release separately. No project data, credentials or output is sent to GitHub. Python is optional for CommerceCopyFlow; when absent, check the release page directly.

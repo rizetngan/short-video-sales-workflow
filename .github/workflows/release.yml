@@ -1,0 +1,23 @@
+name: Publish workflow release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate update helper
+        run: python -m py_compile scripts/release_update.py
+      - run: python tests/test_release_update.py
+      - uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          body: |
+            Automatic release checks and user-approved, protected Git fast-forward updates.
+            GitHub source archives are provided. Local user data is not included or replaced.

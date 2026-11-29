@@ -15,6 +15,11 @@ $python = [IO.Path]::GetFullPath([string]$receipt.controller_python)
 $prefix = $root.TrimEnd('\') + '\'
 if ($receipt.status -ne 'passed' -or -not $python.StartsWith($prefix,[StringComparison]::OrdinalIgnoreCase) -or -not (Test-Path -LiteralPath $python -PathType Leaf)) { throw 'Invalid GPU receipt. Run install or doctor.' }
 if (([int]$Continue.IsPresent + [int]$NextTask.IsPresent + [int]($BridgeCount -ge 0)) -gt 1) { throw 'Choose only one action.' }
+# Update checks are advisory and never start installation during a workflow.
+try {
+    $notice = & $python -B (Join-Path $PSScriptRoot 'release_update.py') --check | ConvertFrom-Json
+    if ($notice.status -eq 'available') { Write-Host ("Update available: " + $notice.latest + ". Confirm and run scripts/release_update.py --apply " + $notice.latest + " before the next workflow.") }
+} catch { }
 $arguments = @('-B',(Join-Path $PSScriptRoot 'run_workflow.py'),'--project',$Project,'--sensevoice-url',[string]$receipt.sensevoice_url)
 if ($Continue) { $arguments += '--continue' }
 if ($NextTask) { $arguments += '--next-task' }
