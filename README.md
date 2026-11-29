@@ -4,7 +4,9 @@
 
 A local-first Windows GPU workflow for e-commerce teams: transcribe, decompose, reuse and recompose existing video material under a controller-managed Agent pipeline.
 
-[中文说明](README.zh-CN.md) · [Architecture](docs/ARCHITECTURE.md) · [Installation](docs/INSTALLATION.md) · [Configuration](docs/CONFIGURATION.md)
+[中文说明](README.zh-CN.md) · [Release v5.2.0](https://github.com/rizetngan/short-video-sales-workflow/releases/tag/v5.2.0) · [Architecture](docs/ARCHITECTURE.md) · [Installation](docs/INSTALLATION.md) · [Configuration](docs/CONFIGURATION.md)
+
+![Short Video Sales Workflow architecture](docs/short-video-production-flow.svg)
 
 > Version 5.2.0. Production hardware acceptance is confirmed by the project maintainer; see [validation](docs/VALIDATION.md).
 
@@ -55,6 +57,24 @@ The workflow creates its own workspace, material and log directories. At the fir
 ```
 
 Outputs: source-bound MP4/SRT clips, semantic graph, capacity table, editable DOCX, exact mix manifest and final MP4.
+
+## Agent-assisted environment setup
+
+Copy this task to a coding agent that can operate the Windows computer and access the cloned repository:
+
+```text
+Prepare the Short Video Sales Workflow v5.2.0 environment on this Windows x64 computer.
+
+1. Read AGENTS.md, docs/INSTALLATION.md, docs/CONFIGURATION.md, docs/VALIDATION.md and 项目接入指令.txt before making changes.
+2. Confirm Windows x64, NVIDIA GPU and driver, Python 3.11 x64, FFmpeg/FFprobe, and an authenticated Codex CLI. Do not substitute CPU or remote-service fallbacks.
+3. Resolve all paths from the actual local repository root. Do not copy virtual environments, model caches, environment receipts or absolute paths from another computer.
+4. Run the documented GPU setup using the approved Python 3.11 interpreter, then run scripts/doctor_gpu.ps1 with the same resolved paths.
+5. Treat setup as complete only when the doctor returns status=passed and writes the current computer's environment receipt. A folder, venv or open port alone is not proof.
+6. During environment setup, do not read, transcribe, split, mix or otherwise process any media. Preserve existing environments, caches, logs and outputs.
+7. Report the doctor result, receipt path, Controller/SenseVoice/BGM Python paths and the next step. Wait for my instruction before starting a real media project.
+```
+
+The full path contract and recovery rules are in [项目接入指令.txt](项目接入指令.txt).
 
 ## Data and runtime
 
