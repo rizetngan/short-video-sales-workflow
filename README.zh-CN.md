@@ -4,7 +4,9 @@
 
 **核心能力：** 同源字幕切片、Hook / Product / CTA 拆解、语义关系图、桥接数量选择、累计素材去重、可编辑 Word 终稿、断点续跑与成片追溯。
 
-[English README](README.md) · [技术架构](docs/ARCHITECTURE.md) · [安装说明](docs/INSTALLATION.md) · [规则配置](docs/CONFIGURATION.md)
+[English README](README.md) · [v5.2.0 正式发布](https://github.com/rizetngan/short-video-sales-workflow/releases/tag/v5.2.0) · [技术架构](docs/ARCHITECTURE.md) · [安装说明](docs/INSTALLATION.md) · [规则配置](docs/CONFIGURATION.md)
+
+![出单视频智能工作流架构图](docs/short-video-production-flow.svg)
 
 ## 使用方式
 
@@ -31,4 +33,4 @@
 
 成片输出于 `素材/成片/`，来源映射、语义报告、工作流日志和执行配方保留在项目目录。
 
-本地执行语音转写和媒体处理；语义阶段使用 Codex 配置的模型服务。首发仅 Windows NVIDIA GPU，当前处于公开版候选验收阶段。
+本地执行语音转写和媒体处理；语义阶段使用 Codex 配置的模型服务。首发仅 Windows NVIDIA GPU，v5.2.0 已作为正式公开版本发布；生产硬件验收记录见 [验证说明](docs/VALIDATION.md)。
