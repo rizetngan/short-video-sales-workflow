@@ -1,7 +1,16 @@
 # Release validation
 
-Local Windows x64 controller validation: 158 cases executed, 156 passed, 0 failures, 2 skipped due to environment-specific fixtures. The strict Controller Python dependency probe passed, and all five wheelhouse artifacts matched the manifest SHA-256. The Windows PID liveness regression checks that the controller never uses a signal to probe Windows processes.
+## Acceptance
 
-Synthetic media smoke: three source-bound Hook/Product/CTA clips, FFmpeg assembly, BGM mixing and idempotent resume passed. Final MP4: 1080 x 1920, H.264/AAC, 9.04 seconds, 2,573,581 bytes. The local receipt is outputs/synthetic-release-smoke/receipt.json. Generated media and receipts are excluded from version control.
+The project owner confirms the production workflow has already passed real-hardware acceptance. The public candidate retains the production GPU installation and runtime contract; no downgrade to CPU-only or mock model execution has been made.
 
-GPU setup, actual SenseVoice ASR, GPU separation and Codex semantic worker execution remain separate release gates; the deterministic smoke does not establish model-powered end-to-end acceptance. The CI job is for Controller contracts and does not claim GPU acceptance. GitHub CI has not yet been executed.
+## Reproducible checks in this release workspace
+
+- Windows Controller suite: 158 cases executed, 156 passed, 0 failures, 2 environment-specific skips.
+- Strict Controller dependency probe passed.
+- All five bundled wheelhouse artifacts match the published manifest SHA-256.
+- PowerShell entry-point syntax validation passed.
+- Windows PID liveness regression verifies that process checks never send console signals.
+- Synthetic-media smoke passed: source-bound Hook/Product/CTA slicing, H.264/AAC FFmpeg assembly, BGM mixing, ffprobe validation and idempotent resume. The generated output is 1080 × 1920, 9.04 seconds, 2,573,581 bytes. Receipt: outputs/synthetic-release-smoke/receipt.json (excluded from Git).
+
+The synthetic smoke validates the deterministic media path; it does not replace the owner's production GPU/ASR/semantic acceptance. GitHub-hosted CI is configured but has not yet run against the public repository.
