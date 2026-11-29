@@ -13,9 +13,9 @@
 
 示例语义片段选择、桥接预算、人工审核与 JSON 清单导出；不调用 GPU、真实视频或 FFmpeg。
 
-[查看 Demo 源码](demo/index.html) · [Pages 部署状态](https://github.com/rizetngan/short-video-sales-workflow/actions/workflows/demo-pages.yml)
+[**在线体验**](https://rizetngan.github.io/short-video-sales-workflow/) · [查看 Demo 源码](demo/index.html) · [Pages 部署状态](https://github.com/rizetngan/short-video-sales-workflow/actions/workflows/demo-pages.yml)
 
-本地体验：下载仓库后直接用现代浏览器打开 `demo/index.html`。在线部署需在仓库 Settings → Pages 中选择 GitHub Actions，部署成功后访问对应 Pages 地址。
+本地体验：下载仓库后直接用现代浏览器打开 `demo/index.html`。在线版本由 GitHub Actions 自动部署至 GitHub Pages。
 
 
 ## 核心能力
