@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate demo JavaScript
         run: |
-          node -e 'const s=require("fs").readFileSync("demo/index.html","utf8");const m=s.match(/<script>([\s\S]*)<\/script>/);if(!m)throw Error("Missing script");new Function(m[1]);'
+          node -e 'for(const f of ["demo/index.html","demo/en.html"]){const s=require("fs").readFileSync(f,"utf8");const m=s.match(/<script>([\s\S]*)<\/script>/);if(!m)throw Error("Missing script: "+f);new Function(m[1]);}'
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
