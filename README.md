@@ -6,7 +6,7 @@ A local-first Windows GPU workflow for e-commerce teams: transcribe, decompose, 
 
 [中文说明](README.zh-CN.md) · [Architecture](docs/ARCHITECTURE.md) · [Installation](docs/INSTALLATION.md) · [Configuration](docs/CONFIGURATION.md)
 
-> Public release candidate based on workflow 5.2.0. GPU installation and end-to-end acceptance must be verified before the stable release.
+> Version 5.2.0. Production hardware acceptance is confirmed by the project maintainer; see [validation](docs/VALIDATION.md).
 
 ## Why this is different
 
