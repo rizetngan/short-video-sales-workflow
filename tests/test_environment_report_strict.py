@@ -164,7 +164,7 @@ class StrictEnvironmentReportTests(unittest.TestCase):
             self.assertEqual(context["staging_template"]["sensevoice"]["api_url"], "https://asr.example.test")
             self.assertEqual(context["plan_hashes"], report_writer.build_plan_hashes(repo))
             self.assertEqual(context["per_host_latest"], str(report_writer.per_host_latest_path(repo.resolve(), context["host_fingerprint_sha256"])))
-            self.assertEqual(context["history"], str(repo / "日志" / "environment_deployment.jsonl"))
+            self.assertEqual(context["history"], str(repo.resolve() / "日志" / "environment_deployment.jsonl"))
             self.assertEqual(set(context["required_step_names"]), report_writer.REQUIRED_PASSED_STEPS)
             copy_without_hash = dict(context)
             stored = copy_without_hash.pop("plan_context_sha256")
