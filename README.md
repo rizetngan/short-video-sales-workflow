@@ -10,6 +10,16 @@ A local-first Windows GPU workflow for e-commerce teams: transcribe, decompose, 
 
 > Release 5.3.0. The existing 5.2.0 execution contract is retained; see [prior hardware validation](docs/VALIDATION.md). No new manual acceptance was performed.
 
+
+## Interactive demo
+
+Interactive sample clip selection, bridge budget, review and JSON manifest export; no GPU, live video or FFmpeg processing.
+
+[Demo source](demo/index.html) · [Pages deployment status](https://github.com/rizetngan/short-video-sales-workflow/actions/workflows/demo-pages.yml)
+
+To try locally, download the repository and open `demo/index.html` in a modern browser. For online publishing, select GitHub Actions under Settings → Pages; the deployment job provides the live URL after success.
+
+
 ## Why this is different
 
 - **Source-aligned clips:** each Hook, Product and CTA is tied to its own source and subtitle evidence, not guessed from time percentages.
