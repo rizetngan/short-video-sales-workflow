@@ -8,6 +8,16 @@
 
 ![出单视频智能工作流生产架构图](docs/short-video-production-flow.svg)
 
+
+## 交互演示
+
+示例语义片段选择、桥接预算、人工审核与 JSON 清单导出；不调用 GPU、真实视频或 FFmpeg。
+
+[查看 Demo 源码](demo/index.html) · [Pages 部署状态](https://github.com/rizetngan/short-video-sales-workflow/actions/workflows/demo-pages.yml)
+
+本地体验：下载仓库后直接用现代浏览器打开 `demo/index.html`。在线部署需在仓库 Settings → Pages 中选择 GitHub Actions，部署成功后访问对应 Pages 地址。
+
+
 ## 核心能力
 
 - **同源字幕切片**：Hook、Product、CTA 片段绑定原视频和字幕证据，不按固定时间比例猜测内容。
