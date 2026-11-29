@@ -4,7 +4,7 @@
 
 A local-first Windows GPU workflow for e-commerce teams: transcribe, decompose, reuse and recompose existing video material under a controller-managed Agent pipeline.
 
-[中文说明](README.zh-CN.md) · [Release v5.2.0](https://github.com/rizetngan/short-video-sales-workflow/releases/tag/v5.2.0) · [Architecture](docs/ARCHITECTURE.md) · [Installation](docs/INSTALLATION.md) · [Configuration](docs/CONFIGURATION.md)
+[中文说明](README.zh-CN.md) · [![License: MPL-2.0](https://img.shields.io/badge/License-MPL--2.0-blue.svg)](LICENSE) · [Release v5.2.0](https://github.com/rizetngan/short-video-sales-workflow/releases/tag/v5.2.0) · [Architecture](docs/ARCHITECTURE.md) · [Installation](docs/INSTALLATION.md) · [Configuration](docs/CONFIGURATION.md)
 
 ![Short Video Sales Workflow architecture](docs/short-video-production-flow.svg)
 
@@ -81,3 +81,8 @@ The full path contract and recovery rules are in [项目接入指令.txt](项目
 Media processing runs locally. Semantic stages use the configured Codex model service and may send source text or task context to that service; this is not an offline-only product. Never submit media or copy without the right to use it. Models and private data are not part of the Git source tree.
 
 See [validation status](docs/VALIDATION.md), [third-party notices](THIRD_PARTY_NOTICES.md), and the license terms of the original models and dependencies.
+
+
+## License
+
+First-party source code, scripts, workflow definitions and configuration are licensed under [MPL-2.0](LICENSE). Original documentation text and explanatory diagrams are licensed under [CC BY 4.0](CONTENT-LICENSE). Third-party wheels, model weights, FFmpeg, Python runtime, source footage and music remain under their respective terms; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Release v5.2.0 and earlier tags retain their original Apache-2.0 terms.
