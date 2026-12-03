@@ -3,150 +3,89 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#141814">
   <link rel="icon" href="data:,">
-  <title>Short Video Sales Workflow · Clip Assembly Table</title>
-  <style>
-    :root { --paper:#f3ede2;--paper-soft:#faf6ee;--ink:#221d18;--ink-2:#5b5146;--ink-3:#8c7f6f;--walnut:#3b261a;--walnut-deep:#1b1410;--dark-bay:#14100d;--brass:#b89154;--brass-bright:#dfb877;--brass-dark:#846433;--terracotta:#a44d34;--olive:#586647;--line:rgba(59,38,26,0.14);--line-strong:rgba(59,38,26,0.28);--serif:Georgia,serif;--sans:system-ui,-apple-system,sans-serif;--mono:ui-monospace,Consolas,monospace; }
-    *,*::before,*::after{box-sizing:border-box}
-    html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font-family:var(--sans)}
-    button,input,textarea{font-family:inherit;color:inherit}
-    .tnum{font-variant-numeric:tabular-nums}
-    .table-app{display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;width:100vw;overflow:hidden}
-    .masthead{display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background:var(--paper-soft);border-bottom:1px solid var(--line-strong)}
-    .mast-left{display:flex;align-items:baseline;gap:12px}
-    .mast-kicker{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--brass-dark)}
-    .mast-title{margin:0;font-family:var(--serif);font-size:23px;font-weight:400;color:var(--walnut-deep)}
-    .mast-right{display:flex;align-items:center;gap:10px}
-    .lang-seg{display:inline-flex;border:1px solid var(--line-strong);border-radius:2px;overflow:hidden}
-    .lang-seg a{padding:4px 9px;font-family:var(--mono);font-size:11px;text-decoration:none;color:var(--ink-2)}
-    .lang-seg a[aria-current="true"]{background:var(--walnut);color:var(--paper-soft)}
-    .repo-link{font-family:var(--mono);font-size:11px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line-strong)}
-    .workspace{display:grid;grid-template-columns:262px minmax(0,1fr) 310px;min-height:0;overflow:hidden}
-    .pane{display:flex;flex-direction:column;min-height:0;overflow:hidden}
-    .pane+.pane{border-left:1px solid var(--line)}
-    .pane-head{display:flex;justify-content:space-between;padding:10px 14px 8px;border-bottom:1px solid var(--line);background:rgba(250,246,238,.7)}
-    .pane-title{font-size:12px;font-weight:600;color:var(--walnut-deep)}
-    .pane-code{font-family:var(--mono);font-size:10px;color:var(--ink-3)}
-    .bin-scroll,.insp-scroll{flex:1;overflow-y:auto;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
-    .bin-card,.insp-box{border:1px solid var(--line-strong);background:var(--paper-soft);padding:9px 10px;display:flex;flex-direction:column;gap:6px}
-    .bin-top,.bin-foot,.insp-row{display:flex;justify-content:space-between;align-items:center;font-size:11px}
-    .track-pill{padding:1px 6px;border:1px solid var(--line-strong);font-family:var(--mono);font-size:10px}
-    .track-pill.hook{border-color:var(--terracotta);color:var(--terracotta)}
-    .track-pill.product{border-color:var(--brass-dark);color:var(--brass-dark)}
-    .track-pill.cta{border-color:var(--olive);color:var(--olive)}
-    .btn{height:26px;padding:0 9px;border:1px solid var(--line-strong);border-radius:2px;background:var(--paper-soft);font-size:11px;cursor:pointer}
-    .btn.is-solid{background:var(--walnut);border-color:var(--walnut);color:var(--paper-soft)}
-    .btn.is-brass{background:var(--brass);border-color:var(--brass-dark);color:var(--walnut-deep);font-weight:600}
-    .center-col{display:grid;grid-template-rows:minmax(0,1fr) 232px;min-height:0;overflow:hidden}
-    .monitor-bay{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--dark-bay);padding:14px 18px 12px;gap:10px}
-    .stage-frame{position:relative;height:100%;max-height:410px;aspect-ratio:9/16;background:#0d0a08;border:1px solid rgba(212,176,115,.35);overflow:hidden}
-    #previewVideo{width:100%;height:100%;object-fit:cover;display:block}
-    .bridge-slate{position:absolute;inset:0;background:#231811;color:var(--paper-soft);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
-    .bridge-slate[hidden]{display:none}
-    .subtitle-overlay{position:absolute;left:12px;right:12px;bottom:16px;padding:7px 10px;background:rgba(20,16,13,.82);border-left:2px solid var(--brass-bright);color:#faf6ee;font-size:12px}
-    .monitor-hud{position:absolute;top:10px;left:14px;right:14px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:rgba(223,184,119,.78)}
-    .transport-bar{width:min(560px,100%);display:flex;align-items:center;gap:10px;color:var(--paper);font-family:var(--mono);font-size:11px}
-    .scrubber{flex:1;accent-color:var(--brass-bright)}
-    .timeline-deck{display:flex;flex-direction:column;border-top:1px solid rgba(212,176,115,.25);background:#211a15;color:var(--paper);padding:10px 16px 12px;gap:8px}
-    .tl-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:rgba(243,237,226,.65)}
-    .tl-tracks{position:relative;flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:6px 0}
-    .tl-playhead{position:absolute;top:0;bottom:0;width:2px;background:var(--brass-bright);pointer-events:none;z-index:5}
-    .tl-row{display:grid;grid-template-columns:74px minmax(0,1fr);align-items:center;gap:8px;height:36px}
-    .tl-lbl{font-family:var(--mono);font-size:10px;color:rgba(243,237,226,.55)}
-    .tl-lane{position:relative;height:100%;background:rgba(255,255,255,.04);border:1px solid rgba(243,237,226,.1)}
-    .tl-clip{position:absolute;top:2px;bottom:2px;border-radius:2px;padding:0 7px;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#faf6ee;cursor:pointer;overflow:hidden;border:1px solid transparent}
-    .tl-clip.hook{background:rgba(164,77,52,.78)}.tl-clip.product{background:rgba(132,100,51,.85)}.tl-clip.cta{background:rgba(88,102,71,.82)}.tl-clip.bridge{background:rgba(83,56,39,.9);border:1px dashed var(--brass-bright)}
-    .tl-clip.is-selected{border-color:#fff}
-    .manifest-pre{margin:0;padding:10px;background:#1d1612;color:#e4d8c3;font-family:var(--mono);font-size:10.5px;overflow:auto;max-height:240px}
-    .insp-textarea{width:100%;min-height:58px;padding:6px 8px;border:1px solid var(--line-strong);background:var(--paper);font-size:12px}
-  </style>
+  <link rel="stylesheet" href="cutting-room.css">
+  <title>Cutting Room · Short Video Sales Workflow</title>
 </head>
 <body>
   <div class="table-app">
-    <header class="masthead"><div class="mast-left"><span class="mast-kicker">VIDEO WORKFLOW · CLIP ASSEMBLY TABLE</span><h1 class="mast-title">Short Video Sales Workflow</h1></div><div class="mast-right"><div class="lang-seg"><a href="./">中文</a><a href="en.html" aria-current="true">EN</a></div><a href="https://github.com/rizetngan/short-video-sales-workflow" target="_blank" rel="noopener" class="repo-link">GitHub ↗</a></div></header>
-    <main class="workspace">
-      <aside class="pane"><div class="pane-head"><span class="pane-title">Source Bin</span><span class="pane-code">01 / CLIPS</span></div><div class="bin-scroll" id="sourceBin"></div></aside>
-      <section class="pane center-col"><div class="monitor-bay"><div class="monitor-hud tnum"><span id="hudClipName">MONITOR</span><span id="hudClock">00:00.0</span></div><div class="stage-frame"><video id="previewVideo" playsinline muted preload="auto"></video><div id="bridgeSlate" class="bridge-slate" hidden><p id="bridgeText"></p></div><div class="subtitle-overlay" id="subtitleBox"></div></div><div class="transport-bar"><button type="button" id="btnPlay" class="btn is-brass">Play</button><input id="playScrub" class="scrubber" type="range" min="0" max="1000" value="0"><span id="tcRead" class="tnum">00:00.0</span></div></div><div class="timeline-deck"><div class="tl-head"><span>TIMELINE · HOOK / PRODUCT / CTA</span><span class="tnum" id="tlSummary"></span></div><div class="tl-tracks" id="tlTracks"><div class="tl-playhead" id="tlPlayhead" style="left:82px;"></div><div class="tl-row"><span class="tl-lbl">01 HOOK</span><div class="tl-lane" data-lane="hook"></div></div><div class="tl-row"><span class="tl-lbl">02 PROD</span><div class="tl-lane" data-lane="product"></div></div><div class="tl-row"><span class="tl-lbl">03 CTA</span><div class="tl-lane" data-lane="cta"></div></div></div></div></section>
-      <aside class="pane"><div class="pane-head"><span class="pane-title">Inspector &amp; Manifest</span><span class="pane-code">03 / FFMPEG</span></div><div class="insp-scroll"><div class="insp-box" id="inspectorBox"></div><div class="insp-box"><div class="insp-row"><span>AUDITABLE JSON MANIFEST</span><button type="button" id="btnExportManifest" class="btn is-solid">Export</button></div><pre class="manifest-pre tnum" id="manifestPre"></pre></div></div></aside>
+    <header class="masthead">
+      <div class="mast-left">
+        <span class="studio-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h16v12H4zM4 8l-1-4 16-2 1 4L4 8zm5-1L7 3m7 3-2-3m6 2-1-2"/><path d="m10 12 5 2.5-5 2.5z"/></svg></span>
+        <div><span class="mast-kicker">VIDEO WORKFLOW / CUTTING ROOM</span><h1>Cutting Room</h1></div>
+      </div>
+      <div class="project-name"><span></span>Commuter cup · Product spot</div>
+      <div class="mast-right">
+        <nav class="lang-seg" aria-label="Language"><a href="./" >中文</a><a href="en.html" aria-current="page">EN</a></nav>
+        <a href="https://github.com/rizetngan/short-video-sales-workflow" target="_blank" rel="noopener" class="repo-link">GitHub ↗</a>
+        <button type="button" id="btnExportManifest" class="btn export" aria-label="Export manifest"><span class="export-full">Export manifest</span><span class="export-short" aria-hidden="true">Export</span><svg aria-hidden="true" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h7v7M13 3 5 11"/></svg></button>
+      </div>
+    </header>
+
+    <main class="workspace" aria-label="Cutting Room">
+      <aside id="mediaPane" class="pane side-pane media-pane" aria-labelledby="mediaTitle">
+        <div class="pane-head"><div><span class="eyebrow">01 / MEDIA</span><h2 id="mediaTitle">Source library</h2></div><button type="button" class="btn mobile close-drawer" aria-label="Close panel">✕</button><span class="pane-count" aria-hidden="true">05</span></div>
+        <div class="bin-scroll" id="sourceBin"></div>
+      </aside>
+
+      <section class="monitor-bay" aria-label="Video monitor">
+        <div class="monitor-hud">
+          <div class="hud-label"><i aria-hidden="true"></i><span id="hudClipName"></span></div>
+          <span id="hudClock">00:00.0 / 00:00.0</span>
+        </div>
+        <div class="stage-surround">
+          <div class="frame-aside" aria-hidden="true"><span>PROGRAM</span><span>09 : 16</span></div>
+          <div class="stage-frame">
+            <video id="previewVideo" playsinline muted preload="auto"></video>
+            <div id="bridgeSlate" class="bridge-slate" hidden><span>Bridge intertitle</span><p id="bridgeText"></p></div>
+            <div class="subtitle-overlay" id="subtitleBox"></div>
+          </div>
+          <div class="frame-aside frame-right" aria-hidden="true"><span>PREVIEW</span><span>1080 × 1920*</span></div>
+        </div>
+        <div class="transport-bar">
+          <button type="button" id="btnPlay" class="btn primary transport-play"><span class="play-icon" aria-hidden="true"></span><span id="playLabel">Play</span></button>
+          <input id="playScrub" type="range" min="0" max="1000" value="0" aria-label="Timeline playhead">
+          <button type="button" id="btnBackToSequence" class="btn" hidden>Back to sequence</button>
+          <span id="tcRead">00:00.0</span>
+        </div>
+      </section>
+
+      <aside id="inspectorPane" class="pane side-pane inspector-pane" aria-labelledby="inspectTitle">
+        <div class="pane-head"><div><span class="eyebrow">03 / INSPECT</span><h2 id="inspectTitle">Clip inspector</h2></div><button type="button" class="btn mobile close-drawer" aria-label="Close panel">✕</button><span class="pane-count" aria-hidden="true">◫</span></div>
+        <div class="insp-scroll">
+          <div id="inspectorBox"></div>
+          <details class="manifest"><summary>Advanced · FFmpeg JSON</summary><pre class="manifest-pre" id="manifestPre"></pre></details>
+          <p class="inspector-note">* Manifest · 1080 × 1920</p>
+        </div>
+      </aside>
+
+      <section class="timeline-deck" id="timelineDeck" aria-labelledby="timelineTitle">
+        <div class="timeline-head"><div><span class="eyebrow">02 / EDIT</span><h2 id="timelineTitle">Timeline</h2></div><p class="timeline-help desktop-help">Scrub the sequence or drag media onto its track.</p><span class="timeline-help touch-help" aria-hidden="true">Swipe to scroll</span><span class="timeline-summary" id="tlSummary"></span></div>
+        <div class="timeline-grid">
+          <div class="lane-labels" aria-hidden="true"><span>TC</span><span><i class="hook"></i>01 HOOK</span><span><i class="product"></i>02 PROD</span><span><i class="cta"></i>03 CTA</span></div>
+          <div class="timeline-scroll" id="timelineScroll">
+            <div class="chart" id="tlTracks">
+              <div class="ruler" id="timelineRuler" title="Click the ruler to seek, or drag a selected edge to trim." aria-hidden="true"></div>
+              <div class="tl-lane" data-lane="hook"></div>
+              <div class="tl-lane" data-lane="product"></div>
+              <div class="tl-lane" data-lane="cta"></div>
+              <div class="tl-playhead" id="tlPlayhead" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
+
+    <nav class="mobile-dock mobile" aria-label="Cutting Room">
+      <button type="button" class="btn" data-open="mediaPane" aria-controls="mediaPane" aria-expanded="false"><span aria-hidden="true">▤</span>Media</button>
+      <button type="button" class="btn dock-timeline" data-timeline aria-controls="timelineDeck"><span aria-hidden="true">≡</span>Timeline</button>
+      <button type="button" class="btn" data-open="inspectorPane" aria-controls="inspectorPane" aria-expanded="false"><span aria-hidden="true">◫</span>Inspector</button>
+    </nav>
+    <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+    <div id="status" class="sr-only" role="status"></div>
   </div>
-  <script>
-    const LIBRARY = [
-      { id: 'hook-commute',   track: 'hook',    file: 'clips/hook-commute.mp4',   dur: 4.0, name: 'Morning Carry Hook', subtitle: 'A daily commuter cup should never feel bulky in your bag.' },
-      { id: 'hook-desk',      track: 'hook',    file: 'clips/hook-desk.mp4',      dur: 4.0, name: 'Desk Clutter Hook',  subtitle: 'Small desk overflowing with pens, clips, and loose gear?' },
-      { id: 'product-detail', track: 'product', file: 'clips/product-detail.mp4', dur: 5.0, name: '500 mL Vessel Spec', subtitle: 'Stainless steel body, 500 mL nominal capacity, simple screw-on lid.' },
-      { id: 'cta-closing',    track: 'cta',     file: 'clips/cta-closing.mp4',    dur: 4.0, name: 'Calm CTA Slate',     subtitle: 'Check whether these verifiable specs fit your daily carry.' },
-      { id: 'bridge-card',    track: 'bridge',  file: null,                       dur: 2.2, name: 'Bridge Intertitle',  subtitle: 'Three concrete details first: capacity, body, and lid.' },
-    ];
-    let uid = 1;
-    const mk = (id, a, b) => { const s = LIBRARY.find(x => x.id === id); return { uid: uid++, libId: s.id, track: s.track, file: s.file, maxDur: s.dur, inSec: a ?? 0, outSec: b ?? s.dur, name: s.name, subtitle: s.subtitle }; };
-    const state = { timeline: [mk('hook-commute', 0, 3.2), mk('bridge-card', 0, 2.0), mk('product-detail', 0.4, 4.4), mk('cta-closing', 0, 3.4)], selectedUid: 1, playing: false, playhead: 0 };
-    const videoEl = document.getElementById('previewVideo');
-    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-    const cdur = c => Math.max(0.5, Number((c.outSec - c.inSec).toFixed(2)));
-    const tdur = () => state.timeline.reduce((s, c) => s + cdur(c), 0);
-    const ranges = () => { let t = 0; return state.timeline.map(c => { const d = cdur(c); const r = { clip: c, start: t, end: t + d, dur: d }; t += d; return r; }); };
-    let loaded = null;
-    function sync(seek = true) {
-      const tot = Math.max(0.1, tdur());
-      state.playhead = Math.max(0, Math.min(tot, state.playhead));
-      const rs = ranges();
-      const ar = rs.find(r => state.playhead >= r.start && state.playhead < r.end) || rs[rs.length - 1];
-      document.getElementById('hudClock').textContent = `${state.playhead.toFixed(1)}s / ${tot.toFixed(1)}s`;
-      document.getElementById('tcRead').textContent = `${state.playhead.toFixed(1)}s`;
-      document.getElementById('playScrub').value = String(Math.round((state.playhead / tot) * 1000));
-      const w = Math.max(100, document.getElementById('tlTracks').clientWidth - 82);
-      document.getElementById('tlPlayhead').style.left = `${82 + (state.playhead / tot) * w}px`;
-      if (!ar) return;
-      const c = ar.clip;
-      document.getElementById('hudClipName').textContent = `${c.track.toUpperCase()} · ${c.name}`;
-      document.getElementById('subtitleBox').textContent = c.subtitle;
-      if (!c.file) {
-        document.getElementById('bridgeSlate').hidden = false;
-        document.getElementById('bridgeText').textContent = c.subtitle;
-        videoEl.pause();
-      } else {
-        document.getElementById('bridgeSlate').hidden = true;
-        const vt = c.inSec + (state.playhead - ar.start);
-        if (loaded !== c.file) { loaded = c.file; videoEl.src = c.file; videoEl.addEventListener('loadedmetadata', () => { videoEl.currentTime = vt; if (state.playing) videoEl.play().catch(() => {}); }, { once: true }); }
-        else if (seek && videoEl.readyState >= 1) videoEl.currentTime = vt;
-        if (state.playing && videoEl.paused && videoEl.readyState >= 2) videoEl.play().catch(() => {});
-      }
-    }
-    function renderAll() {
-      document.getElementById('sourceBin').innerHTML = LIBRARY.map(i => `<article class="bin-card"><div class="bin-top"><span class="track-pill ${i.track}">${i.track.toUpperCase()}</span><span>${i.dur}s</span></div><strong>${esc(i.name)}</strong><div class="bin-foot"><span>${i.file || 'SLATE'}</span><button class="btn" data-add="${i.id}">+ Add</button></div></article>`).join('');
-      const tot = Math.max(0.1, tdur());
-      document.getElementById('tlSummary').textContent = `${state.timeline.length} CLIPS · ${tot.toFixed(1)}s`;
-      document.querySelectorAll('.tl-lane').forEach(l => l.innerHTML = '');
-      for (const r of ranges()) {
-        const lane = document.querySelector(`.tl-lane[data-lane="${r.clip.track === 'bridge' ? 'product' : r.clip.track}"]`);
-        const b = document.createElement('button');
-        b.className = `tl-clip ${r.clip.track}${r.clip.uid === state.selectedUid ? ' is-selected' : ''}`;
-        b.style.left = `${(r.start / tot) * 100}%`;
-        b.style.width = `calc(${Math.max(4, (r.dur / tot) * 100)}% - 2px)`;
-        b.textContent = r.clip.name;
-        b.onclick = () => { state.selectedUid = r.clip.uid; state.playhead = r.start + 0.05; renderAll(); };
-        lane.appendChild(b);
-      }
-      const clip = state.timeline.find(c => c.uid === state.selectedUid);
-      document.getElementById('inspectorBox').innerHTML = clip ? `<strong>${esc(clip.name)}</strong><textarea id="subEdit" class="insp-textarea">${esc(clip.subtitle)}</textarea>` : '';
-      document.getElementById('subEdit')?.addEventListener('input', e => { clip.subtitle = e.target.value; renderManifest(); sync(false); });
-      renderManifest();
-      sync(true);
-    }
-    function renderManifest() {
-      document.getElementById('manifestPre').textContent = JSON.stringify({ workflow: 'short-video-sales-workflow', total_sec: Number(tdur().toFixed(2)), segments: ranges().map((r, i) => ({ order: i + 1, source: r.clip.file || 'bridge', trim_in: r.clip.inSec, trim_out: r.clip.outSec, subtitle: r.clip.subtitle })) }, null, 2);
-    }
-    document.getElementById('sourceBin').addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (b) { const nc = mk(b.dataset.add); state.timeline.push(nc); state.selectedUid = nc.uid; renderAll(); } });
-    document.getElementById('btnPlay').addEventListener('click', () => { state.playing = !state.playing; document.getElementById('btnPlay').textContent = state.playing ? 'Pause' : 'Play'; sync(true); });
-    document.getElementById('playScrub').addEventListener('input', e => { state.playhead = (Number(e.target.value) / 1000) * tdur(); sync(true); });
-    document.getElementById('btnExportManifest').addEventListener('click', () => { const a = document.createElement('a'); a.download = 'manifest.json'; a.href = URL.createObjectURL(new Blob([document.getElementById('manifestPre').textContent], { type: 'application/json' })); a.click(); });
-    window.addEventListener('keydown', e => { if (e.key === 'Escape' && window.parent !== window) window.parent.postMessage({ type: 'rizet-demo-close' }, '*'); });
-    let lastT = performance.now();
-    function tick(now) { requestAnimationFrame(tick); if (document.hidden) { lastT = now; return; } const dt = Math.min(0.05, (now - lastT) / 1000); lastT = now; if (state.playing) { state.playhead = (state.playhead + dt) % Math.max(0.1, tdur()); sync(false); } }
-    requestAnimationFrame(tick);
-    renderAll();
-  </script>
+  <script defer src="cutting-room.js"></script>
 </body>
 </html>

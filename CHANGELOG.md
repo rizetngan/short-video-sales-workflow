@@ -1,3 +1,10 @@
+## Unreleased · Cutting Room web demo
+
+- Rebuild the bilingual GitHub Pages demo as a graphite editing desk with a larger portrait monitor, frame-derived thumbnails, and a full-width timeline.
+- Preview original assets independently, drag sources into their role tracks, and trim selected clips directly from the timeline.
+- Keep clip ordering, the generated bridge intertitle, editable subtitles, and FFmpeg manifest export; use touch-friendly media and inspector drawers on mobile.
+- Preserve the four source MP4s and the Windows controller workflow.
+
 ## 5.3.0
 
 - Add user-approved stable workflow release checks and protected fast-forward updates.

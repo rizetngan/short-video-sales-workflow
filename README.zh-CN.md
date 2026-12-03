@@ -15,6 +15,8 @@
 
 [**在线体验**](https://rizetngan.github.io/short-video-sales-workflow/) · [查看 Demo 源码](demo/index.html) · [Pages 部署状态](https://github.com/rizetngan/short-video-sales-workflow/actions/workflows/demo-pages.yml)
 
+桌面端可以点缩略图试听，拖入对应角色轨道，再从选中片段的边缘修剪。手机端通过底部「素材」「参数」抽屉加入素材、用滑块裁切。导出下载的是更新后的 FFmpeg 剪辑清单，不会生成 MP4。
+
 本地体验：下载仓库后直接用现代浏览器打开 `demo/index.html`。在线版本由 GitHub Actions 自动部署至 GitHub Pages。
 
 

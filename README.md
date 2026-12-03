@@ -17,6 +17,8 @@ Interactive sample clip selection, bridge budget, review and JSON manifest expor
 
 [**Live Demo**](https://rizetngan.github.io/short-video-sales-workflow/) · [Demo source](demo/index.html) · [Pages deployment status](https://github.com/rizetngan/short-video-sales-workflow/actions/workflows/demo-pages.yml)
 
+On desktop, preview a source from its thumbnail, drag it onto its role lane, then pull either handle of the selected timeline segment to trim. On touch devices, use the Media and Inspector drawers, the Add buttons, and the labeled trim sliders. Export downloads the edited FFmpeg manifest, not a rendered MP4.
+
 To try locally, download the repository and open `demo/index.html` in a modern browser. The demo is published through GitHub Pages using GitHub Actions.
 
 
