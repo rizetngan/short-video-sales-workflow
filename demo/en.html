@@ -3,89 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="color-scheme" content="dark">
-  <meta name="theme-color" content="#141814">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#eae6dc">
+  <meta name="description" content="Browser demo · Prepared example">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="cutting-room.css">
-  <title>Cutting Room · Short Video Sales Workflow</title>
+  <link rel="stylesheet" href="remix.css">
+  <title>Short Film Assembly · Short Video Sales Workflow</title>
+  <script src="remix-data.js" defer></script>
+  <script src="remix-media/inputs.js" defer></script>
+  <script src="remix-assemble.js" defer></script>
+  <script src="remix.js" defer></script>
 </head>
 <body>
-  <div class="table-app">
-    <header class="masthead">
-      <div class="mast-left">
-        <span class="studio-mark" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 8h16v12H4zM4 8l-1-4 16-2 1 4L4 8zm5-1L7 3m7 3-2-3m6 2-1-2"/><path d="m10 12 5 2.5-5 2.5z"/></svg></span>
-        <div><span class="mast-kicker">VIDEO WORKFLOW / CUTTING ROOM</span><h1>Cutting Room</h1></div>
-      </div>
-      <div class="project-name"><span></span>Commuter cup · Product spot</div>
-      <div class="mast-right">
-        <nav class="lang-seg" aria-label="Language"><a href="./" >中文</a><a href="en.html" aria-current="page">EN</a></nav>
-        <a href="https://github.com/rizetngan/short-video-sales-workflow" target="_blank" rel="noopener" class="repo-link">GitHub ↗</a>
-        <button type="button" id="btnExportManifest" class="btn export" aria-label="Export manifest"><span class="export-full">Export manifest</span><span class="export-short" aria-hidden="true">Export</span><svg aria-hidden="true" width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 3h7v7M13 3 5 11"/></svg></button>
-      </div>
-    </header>
-
-    <main class="workspace" aria-label="Cutting Room">
-      <aside id="mediaPane" class="pane side-pane media-pane" aria-labelledby="mediaTitle">
-        <div class="pane-head"><div><span class="eyebrow">01 / MEDIA</span><h2 id="mediaTitle">Source library</h2></div><button type="button" class="btn mobile close-drawer" aria-label="Close panel">✕</button><span class="pane-count" aria-hidden="true">05</span></div>
-        <div class="bin-scroll" id="sourceBin"></div>
-      </aside>
-
-      <section class="monitor-bay" aria-label="Video monitor">
-        <div class="monitor-hud">
-          <div class="hud-label"><i aria-hidden="true"></i><span id="hudClipName"></span></div>
-          <span id="hudClock">00:00.0 / 00:00.0</span>
-        </div>
-        <div class="stage-surround">
-          <div class="frame-aside" aria-hidden="true"><span>PROGRAM</span><span>09 : 16</span></div>
-          <div class="stage-frame">
-            <video id="previewVideo" playsinline muted preload="auto"></video>
-            <div id="bridgeSlate" class="bridge-slate" hidden><span>Bridge intertitle</span><p id="bridgeText"></p></div>
-            <div class="subtitle-overlay" id="subtitleBox"></div>
-          </div>
-          <div class="frame-aside frame-right" aria-hidden="true"><span>PREVIEW</span><span>1080 × 1920*</span></div>
-        </div>
-        <div class="transport-bar">
-          <button type="button" id="btnPlay" class="btn primary transport-play"><span class="play-icon" aria-hidden="true"></span><span id="playLabel">Play</span></button>
-          <input id="playScrub" type="range" min="0" max="1000" value="0" aria-label="Timeline playhead">
-          <button type="button" id="btnBackToSequence" class="btn" hidden>Back to sequence</button>
-          <span id="tcRead">00:00.0</span>
-        </div>
-      </section>
-
-      <aside id="inspectorPane" class="pane side-pane inspector-pane" aria-labelledby="inspectTitle">
-        <div class="pane-head"><div><span class="eyebrow">03 / INSPECT</span><h2 id="inspectTitle">Clip inspector</h2></div><button type="button" class="btn mobile close-drawer" aria-label="Close panel">✕</button><span class="pane-count" aria-hidden="true">◫</span></div>
-        <div class="insp-scroll">
-          <div id="inspectorBox"></div>
-          <details class="manifest"><summary>Advanced · FFmpeg JSON</summary><pre class="manifest-pre" id="manifestPre"></pre></details>
-          <p class="inspector-note">* Manifest · 1080 × 1920</p>
-        </div>
-      </aside>
-
-      <section class="timeline-deck" id="timelineDeck" aria-labelledby="timelineTitle">
-        <div class="timeline-head"><div><span class="eyebrow">02 / EDIT</span><h2 id="timelineTitle">Timeline</h2></div><p class="timeline-help desktop-help">Scrub the sequence or drag media onto its track.</p><span class="timeline-help touch-help" aria-hidden="true">Swipe to scroll</span><span class="timeline-summary" id="tlSummary"></span></div>
-        <div class="timeline-grid">
-          <div class="lane-labels" aria-hidden="true"><span>TC</span><span><i class="hook"></i>01 HOOK</span><span><i class="product"></i>02 PROD</span><span><i class="cta"></i>03 CTA</span></div>
-          <div class="timeline-scroll" id="timelineScroll">
-            <div class="chart" id="tlTracks">
-              <div class="ruler" id="timelineRuler" title="Click the ruler to seek, or drag a selected edge to trim." aria-hidden="true"></div>
-              <div class="tl-lane" data-lane="hook"></div>
-              <div class="tl-lane" data-lane="product"></div>
-              <div class="tl-lane" data-lane="cta"></div>
-              <div class="tl-playhead" id="tlPlayhead" aria-hidden="true"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <nav class="mobile-dock mobile" aria-label="Cutting Room">
-      <button type="button" class="btn" data-open="mediaPane" aria-controls="mediaPane" aria-expanded="false"><span aria-hidden="true">▤</span>Media</button>
-      <button type="button" class="btn dock-timeline" data-timeline aria-controls="timelineDeck"><span aria-hidden="true">≡</span>Timeline</button>
-      <button type="button" class="btn" data-open="inspectorPane" aria-controls="inspectorPane" aria-expanded="false"><span aria-hidden="true">◫</span>Inspector</button>
-    </nav>
-    <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
-    <div id="status" class="sr-only" role="status"></div>
-  </div>
-  <script defer src="cutting-room.js"></script>
+  <a href="#workspace" class="skip">Skip to workspace</a>
+  <header class="top">
+    <div class="mast">
+      <a class="brand" href="en.html"><i class="mark" aria-hidden="true"></i><strong>Short Video Sales Workflow</strong></a>
+      <nav class="stages" aria-label="Workflow"><a href="#input" data-view="input" aria-current="step">Source films</a><a href="#sources" data-view="sources" aria-disabled="true">Breakdown</a><a href="#script" data-view="script" aria-disabled="true">Script assembly</a><a href="#results" data-view="results" aria-disabled="true">Finished cut</a></nav>
+      <div class="mast-tools"><nav class="language" aria-label="Language"><a href="index.html" lang="zh-CN" >中</a><a href="en.html" lang="en" aria-current="page">EN</a></nav>
+      <a id="export" class="button solid" download hidden>Download MP4</a></div>
+    </div>
+    <div id="mobile-step" class="mobile-step"></div>
+  </header>
+  <main id="workspace" tabindex="-1">
+    <section id="flowdeck" class="flowdeck"></section>
+    <div id="matrix" class="matrix">
+      <aside id="rail" class="rail"></aside>
+      <section id="content" class="work"></section>
+      <aside id="inspect" class="inspect"></aside>
+    </div>
+    <div id="mobile-tabs" class="mobile-tabs" hidden></div>
+    <section id="results" class="results" hidden></section>
+  </main>
+  <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+  <dialog id="original"></dialog>
+  <noscript>This demo requires JavaScript.</noscript>
 </body>
 </html>

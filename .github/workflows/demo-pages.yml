@@ -21,8 +21,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Validate demo JavaScript
         run: |
-          node --check demo/cutting-room.js
-          node -e 'for(const f of ["demo/index.html","demo/en.html"]){const s=require("fs").readFileSync(f,"utf8");if(!s.includes("src=\"cutting-room.js\"") || !s.includes("href=\"cutting-room.css\""))throw Error("Missing demo assets: "+f);}'
+          node --check demo/remix-data.js
+          node --check demo/remix-assemble.js
+          node --check demo/remix.js
+          node --test demo/tests/remix.test.cjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

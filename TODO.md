@@ -10,3 +10,13 @@
 ## Cutting Room web demo
 
 - [x] Upgrade both language entries: source preview, timeline drag/drop and trim, mobile drawers, JSON manifest export.
+
+
+## Script-first remix demo
+
+- [x] Connect source inspection, generated scripts and the results gallery.
+- [x] Verify source ranges and export manifests with automated tests.
+- [ ] Review the warm-stone frontend and replace illustrative sample footage if approved public production material is supplied.
+
+- [x] Walk from full source films to structured lines, recombination and real browser-side MP4 assembly.
+- [x] Match the approved review interface on desktop and mobile without changing the production workflow.

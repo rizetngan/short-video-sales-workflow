@@ -13,14 +13,11 @@ A local-first Windows GPU workflow for e-commerce teams: transcribe, decompose, 
 
 ## Interactive demo
 
-Interactive sample clip selection, bridge budget, review and JSON manifest export; no GPU, live video or FFmpeg processing.
+[**Live Demo**](https://rizetngan.github.io/short-video-sales-workflow/) · [Demo source](demo/index.html) · [Pages deployment](https://github.com/rizetngan/short-video-sales-workflow/actions/workflows/demo-pages.yml)
 
-[**Live Demo**](https://rizetngan.github.io/short-video-sales-workflow/) · [Demo source](demo/index.html) · [Pages deployment status](https://github.com/rizetngan/short-video-sales-workflow/actions/workflows/demo-pages.yml)
+Explore source breakdown, script assembly and prepared cuts. Selecting a line seeks the cut and reveals the source file and its independent timecode. The intentionally silent example films, transcripts and timecodes are bundled. This guided demo reads that material, builds script variants using sample-batch compatibility rules, then assembles a downloadable MP4 from original source fragments in the browser. It does not run live transcription or accept arbitrary uploaded media. The local Controller and GPU workflow are unchanged.
 
-On desktop, preview a source from its thumbnail, drag it onto its role lane, then pull either handle of the selected timeline segment to trim. On touch devices, use the Media and Inspector drawers, the Add buttons, and the labeled trim sliders. Export downloads the edited FFmpeg manifest, not a rendered MP4.
-
-To try locally, download the repository and open `demo/index.html` in a modern browser. The demo is published through GitHub Pages using GitHub Actions.
-
+Open `demo/index.html` locally after downloading the entire demo directory. The [legacy manual editor](demo/manual-en.html) remains available.
 
 ## Why this is different
 

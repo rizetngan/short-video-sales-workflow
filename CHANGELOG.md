@@ -1,3 +1,20 @@
+## Unreleased · Remix review interface
+
+- Apply the approved charcoal, warm-stone and olive design to all four web demo stages in both languages.
+- Keep original footage and result timecodes distinct; add mobile script/source views and preserve browser-generated MP4 downloads.
+
+## Unreleased · Guided remix workflow
+
+- Open on three complete source examples, with later steps revealed as the user walks through them.
+- Show the extracted source lines and timecodes, then build script variants from the selected batch.
+- Assemble downloadable MP4s in the browser from original fragmented samples instead of just navigating to prebuilt cuts.
+
+## Unreleased · Script-first remix demo
+
+- Rebuild the public bilingual demo around source breakdown, script assembly and finished cuts, using the warm-stone UI.
+- Link selected sentences to the rendered cut and to bounded original-source playback with separate timecodes.
+- Bundle prepared sample MP4s, source manifests and a missing-material example. Preserve the manual editor and the local Controller.
+
 ## Unreleased · Cutting Room web demo
 
 - Rebuild the bilingual GitHub Pages demo as a graphite editing desk with a larger portrait monitor, frame-derived thumbnails, and a full-width timeline.

@@ -41,6 +41,7 @@
 *.onnx
 *.safetensors
 *.mp4
+!/demo/remix-media/*.mp4
 *.mov
 *.mkv
 *.avi

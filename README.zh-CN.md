@@ -9,16 +9,13 @@
 ![出单视频智能工作流生产架构图](docs/short-video-production-flow.svg)
 
 
-## 交互演示
-
-示例语义片段选择、桥接预算、人工审核与 JSON 清单导出；不调用 GPU、真实视频或 FFmpeg。
+## 互动演示
 
 [**在线体验**](https://rizetngan.github.io/short-video-sales-workflow/) · [查看 Demo 源码](demo/index.html) · [Pages 部署状态](https://github.com/rizetngan/short-video-sales-workflow/actions/workflows/demo-pages.yml)
 
-桌面端可以点缩略图试听，拖入对应角色轨道，再从选中片段的边缘修剪。手机端通过底部「素材」「参数」抽屉加入素材、用滑块裁切。导出下载的是更新后的 FFmpeg 剪辑清单，不会生成 MP4。
+按「素材拆解 → 脚本重组 → 成片结果」浏览。点击一句可定位成片、核对原片与独立时间码；成片页提供 MP4 和来源清单。从三条整片开始，读取随包的分段文案和时码，按样例规则重组脚本，再由浏览器按脚本拼接原片段，生成可下载的 MP4。样片无口播，不提供实时语音转写或任意视频上传；本地 Controller 与 GPU 生产工作流保持不变。
 
-本地体验：下载仓库后直接用现代浏览器打开 `demo/index.html`。在线版本由 GitHub Actions 自动部署至 GitHub Pages。
-
+下载完整演示目录后可直接打开 `demo/index.html`。[旧版手动剪辑台](demo/manual.html)仍保留。
 
 ## 核心能力
 
