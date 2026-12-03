@@ -1,16 +1,765 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><title>Short Video Sales Workflow · Interactive Demo</title><style>
-:root{--ink:#202a29;--muted:#64736e;--line:#dce2da;--paper:#f5f6f1;--accent:#465b8c;--white:#fff;--radius:16px}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.65 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button,a,input,textarea,select{outline-offset:4px}button{cursor:pointer;border:1px solid var(--line);border-radius:9px;padding:10px 15px;background:var(--white);color:var(--ink);transition:background .18s,transform .18s}button:hover:not(:disabled){background:#e9eee8;transform:translateY(-1px)}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:var(--accent);color:white;border-color:var(--accent)}.primary:hover:not(:disabled){background:var(--ink)}a{color:var(--accent)}header{max-width:1180px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:22px 26px;border-bottom:1px solid var(--line);gap:14px}.brand{font-weight:750;letter-spacing:-.03em}.tag{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}main{max-width:1180px;padding:42px 26px 70px;margin:auto}h1,h2,h3,p{margin:0}h1{font-size:clamp(30px,5vw,52px);line-height:1.13;letter-spacing:-.055em;font-weight:680}h2{font-size:25px;letter-spacing:-.035em;line-height:1.25}h3{font-size:16px}p{margin-top:9px}.muted,small{color:var(--muted)}.hero{margin-bottom:30px}.hero p{max-width:700px}.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px;align-items:start}.panel{border:1px solid var(--line);border-radius:var(--radius);padding:25px;background:var(--white)}.steps{display:grid;gap:8px}.steps button{text-align:left;background:transparent;border-color:transparent;padding:13px;display:flex;gap:12px;align-items:center}.steps button.active{background:var(--white);border-color:var(--line);font-weight:650}.steps .num{font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums}.field{display:grid;gap:7px;margin:18px 0}.field label{font-weight:650;font-size:13px}input,textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:9px;color:var(--ink);background:#fbfcfa}textarea{min-height:115px;resize:vertical}.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}.spread{justify-content:space-between}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}.choice{display:block;text-align:left;min-height:85px}.choice.on{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:#f7faf6}.rule{height:1px;background:var(--line);margin:22px 0}.actions{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}.paper{background:#faf7ef;border:1px solid #e9e0ce;border-radius:10px;padding:24px;margin:18px 0;color:#433d31}.paper p{font-family:Georgia,"Songti SC",serif;font-size:18px;line-height:1.95}.pill{font-size:12px;display:inline-block;padding:4px 9px;border-radius:20px;background:#edf2eb;color:var(--accent)}.note{border-left:3px solid var(--accent);padding:8px 13px;background:#f6f8f4;margin:12px 0}.warn{color:#9d432b}.kpi{font-size:32px;font-weight:700;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px}th,td{text-align:left;border-bottom:1px solid var(--line);padding:12px 8px}th{font-size:12px;color:var(--muted)}.bar{height:7px;border-radius:5px;background:var(--accent)}.stage{animation:appear .25s ease both}@keyframes appear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}@media(max-width:720px){main{padding:27px 15px 45px}header{padding:14px 15px}.layout{grid-template-columns:1fr}.steps{display:flex;overflow:auto;gap:3px}.steps button{white-space:nowrap;padding:9px}.panel{padding:18px}.cards{grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}} header{padding:18px 26px;max-width:none;position:relative;background:var(--paper);border-bottom:1px solid var(--line)}header>div:first-child{display:flex;align-items:center;gap:12px}.brand{font-size:16px}.brand-mark{width:34px;height:34px;border-radius:9px;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:750}.header-actions{display:flex;align-items:center;gap:14px}.header-actions a{font-size:13px;text-decoration:none;color:var(--muted)}.header-actions a:hover{color:var(--accent)}.hero{margin-bottom:25px}.hero .tag{display:block;margin-bottom:9px;letter-spacing:.15em;font-size:10px;font-weight:650}.layout{grid-template-columns:215px minmax(0,1fr);gap:26px}#screen{min-height:420px;padding:30px}.steps{position:sticky;top:16px}.steps button{min-height:48px}.steps button:disabled{opacity:.56}.steps button.active .num{font-weight:700}.progress-track{height:3px;background:var(--line);border-radius:4px;margin:9px 12px 14px;overflow:hidden}.progress-track i{display:block;height:100%;background:var(--accent);transition:width .25s ease}.stage{animation:none}#screen>*{animation:appear .24s ease both}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}.actions{border-top:1px solid var(--line);padding-top:20px;margin-top:28px}.note{border-radius:0 7px 7px 0}.field label,label{font-size:13px;font-weight:600}.kpi{overflow-wrap:anywhere}.reset{font-size:12px;color:var(--muted);border:0;background:transparent;padding:7px 12px}.reset:hover{color:var(--ink)}@media(max-width:720px){header{padding:12px 14px}.header-actions{gap:9px}.header-actions #repo{font-size:11px}.brand{font-size:13px}.brand-mark{width:30px;height:30px}.layout{grid-template-columns:1fr;gap:12px}.steps{position:static;display:flex;overflow:auto}.steps button{min-height:38px;gap:6px}.progress-track{display:none}#screen{padding:18px;min-height:0}.hero{margin-bottom:14px}.hero .tag{font-size:10px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}body{--paper:#151922;--white:#212733;--ink:#e8edf7;--muted:#a0aabf;--line:#343d4d;--accent:#769bff;color-scheme:dark}header{border-bottom-color:#303949}button{background:#2a3240;color:var(--ink)}button:hover:not(:disabled){background:#39465b}.primary{background:#8baaff;color:#121927;border-color:#8baaff}.primary:hover:not(:disabled){background:#abc0ff}.steps button.active{background:#293548;border-color:#455b80}.pill{background:#34445d;color:#cfddff}.paper,.note{background:#1b2330;border-color:#43516c;color:var(--ink)}.field input,.field textarea,select,input,textarea{background:#171e29;color:var(--ink)}#timeline{display:flex;flex-wrap:nowrap;background:#111721;border:1px solid #394457;padding:10px;border-radius:10px;overflow-x:auto;gap:4px}#timeline>div{background:#334869!important;color:#e5edff;min-width:83px!important}#timeline>div:nth-child(2){background:#325750!important}#timeline>div:nth-child(3){background:#684a36!important}pre{background:#131b27!important;color:#d7e6ff}.clip-art{width:100%;aspect-ratio:16/9;display:block;border-radius:7px;background:#384356}.storyboard{background:#111721;border:1px solid #384458;border-radius:12px;padding:12px;margin:18px 0;display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:18px;align-items:center}.stage-view{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:8px;background:#2c3444}.stage-view svg{width:100%;height:100%}.stage-caption{position:absolute;bottom:6%;left:6%;right:6%;text-align:center;background:#10151ed9;padding:8px 10px;border-radius:5px;font-size:clamp(12px,1.7vw,18px)}.stage-meta{display:grid;gap:8px}.clip-progress{height:4px;background:#30394b;border-radius:4px;overflow:hidden}.clip-progress div{height:100%;background:#8baaff;transition:width .1s linear}.storyboard button{width:100%}@media(max-width:640px){.storyboard{grid-template-columns:1fr}.stage-meta{grid-template-columns:1fr auto;align-items:center}.clip-progress{grid-column:1/-1}}.lang-switch{display:flex;align-items:center;gap:4px;padding:3px;border:1px solid var(--line);border-radius:7px}.lang-switch a{padding:3px 7px;border-radius:4px;font-size:12px}.lang-switch a[aria-current=true]{background:var(--accent);color:#fff}@media(max-width:440px){header>div:first-child{gap:7px}.brand{max-width:135px;line-height:1.25}.header-actions{gap:7px}.brand-mark{display:none}.lang-switch a{padding:3px 6px}}</style></head><body><header><div><span class="brand-mark" aria-hidden="true">SV</span><div><div class="brand">Short Video Sales Workflow</div><div class="tag">Rizet Ngan</div></div></div><div class="header-actions"><div class="lang-switch" aria-label="Language"><a href="./" aria-current="true" id="zh">中文</a><a href="en.html" id="en">EN</a></div><a href="../" id="repo">GitHub ↗</a></div></header><main><div class="hero"><span class="tag">INTERACTIVE DEMO</span><h1>从素材库到语义重组。</h1></div><div class="layout"><nav class="steps" id="steps" aria-label="演示步骤"></nav><section class="panel stage" id="screen" aria-live="polite"></section></div></main><script>
-const $=s=>document.querySelector(s),esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c])),download=(name,data,type="text/plain")=>{const a=document.createElement("a"),u=URL.createObjectURL(new Blob([data],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="data:,">
+  <title>Short Video Sales Workflow · Clip Assembly Table</title>
+  <style>
+    :root {
+      --paper: #f3ede2;
+      --paper-soft: #faf6ee;
+      --ink: #221d18;
+      --ink-2: #5b5146;
+      --ink-3: #8c7f6f;
+      --walnut: #3b261a;
+      --walnut-deep: #1b1410;
+      --dark-bay: #14100d;
+      --brass: #b89154;
+      --brass-bright: #dfb877;
+      --brass-dark: #846433;
+      --terracotta: #a44d34;
+      --olive: #586647;
+      --line: rgba(59, 38, 26, 0.14);
+      --line-strong: rgba(59, 38, 26, 0.28);
+      --serif: Georgia, "Songti SC", "STSong", serif;
+      --sans: system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+      --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
 
-$("#repo").href="https://github.com/rizetngan/short-video-sales-workflow";const steps=["素材与转录","语义资产库","组合与桥接","人工审核","输出清单"];let unlocked=0,selected=[0,1,2],bridge=0,review=false;const clips=[{id:"A01",type:"Hook",text:"上班路上总是忘带水？",src:"素材 A",start:0,end:3},{id:"B02",type:"Product",text:"500 mL 容量，不锈钢杯身。",src:"素材 B",start:4,end:9},{id:"C03",type:"CTA",text:"看看是否适合你的通勤习惯。",src:"素材 C",start:8,end:11},{id:"B01",type:"Hook",text:"每天通勤要带哪些东西？",src:"素材 B",start:0,end:4},{id:"A02",type:"Product",text:"旋拧杯盖，适合日常携带。",src:"素材 A",start:3,end:8},{id:"A03",type:"CTA",text:"按自己的使用需求选择。",src:"素材 A",start:8,end:11}];let step=0;const go=n=>{step=n;render();};function menu(){ $("#steps").innerHTML=steps.map((t,i)=>'<button '+(i===step?'class="active" aria-current="step"':'')+' '+(i>unlocked?'disabled':'')+' data-step="'+i+'"><span class="num">'+(i<step?'✓':'0'+(i+1))+'</span>'+t+'</button>').join("")+'<div class="progress-track"><i style="width:'+((step+1)/steps.length*100)+'%"></i></div><button class="reset" id="reset">重新开始</button>';$("#reset").onclick=()=>{if(confirm("清空当前演示并重新开始？"))location.reload()};$("#steps").querySelectorAll("button[data-step]").forEach(b=>b.onclick=()=>go(+b.dataset.step));}function forward(){unlocked=Math.max(unlocked,step+1);go(step+1)}function actions(next="继续"){return '<div class="actions">'+(step?'<button id="prev">上一步</button>':'<span></span>')+(step<steps.length-1?'<button class="primary" id="next">'+next+' →</button>':'')+'</div>'}function wire(check){if($("#prev"))$("#prev").onclick=()=>go(step-1);if($("#next"))$("#next").onclick=()=>{if(!check||check())forward()}}
-let playbackTimer=null;const art=c=>{const i=clips.indexOf(c),colors=["#897968","#617d85","#6c8269","#827393","#927f59","#557480"],bg=colors[i]||"#72808e";return '<svg class="clip-art" viewBox="0 0 320 180" role="img" aria-label="'+esc(c.id)+'"><rect width="320" height="180" fill="'+bg+'"/><rect y="122" width="320" height="58" fill="#202934" opacity=".48"/><path d="M0 45L160 0H320V25L0 128Z" fill="#fff" opacity=".08"/><ellipse cx="160" cy="146" rx="45" ry="9" fill="#111a25" opacity=".28"/><rect x="139" y="49" width="42" height="94" rx="10" fill="#d5ddd3"/><rect x="143" y="37" width="34" height="16" rx="4" fill="#343e47"/><path d="M149 37v-7h22v7" fill="none" stroke="#343e47" stroke-width="4"/><path d="M146 64v56" stroke="#fff" opacity=".6" stroke-width="3"/><rect x="12" y="12" width="56" height="22" rx="5" fill="#1b2330" opacity=".75"/><text x="40" y="27" fill="#fff" text-anchor="middle" font-size="11" font-family="system-ui">'+c.id+'</text></svg>'};function preview(){let cs=selected.map(i=>clips[i]),duration=cs.reduce((a,c)=>a+c.end-c.start,0),elapsed=0,playing=false,start=0,last="";function paint(){let t=Math.min(elapsed,duration),acc=0,c=cs.find(c=>{acc+=c.end-c.start;return t<acc})||cs.at(-1);if(last!==c.id){$("#preview-frame").innerHTML=art(c)+'<div class="stage-caption">'+esc(c.text)+'</div>';last=c.id}$("#preview-time").textContent=t.toFixed(1)+" / "+duration.toFixed(1)+" s";$("#preview-progress").style.width=(t/duration*100)+"%";$("#play").textContent=playing?"暂停":t>=duration?"重新播放":"播放"}function stop(){playing=false;if(playbackTimer!==null)clearInterval(playbackTimer);playbackTimer=null;paint()}$("#play").onclick=()=>{if(playing){stop();return}if(elapsed>=duration)elapsed=0;playing=true;start=performance.now()-elapsed*1000;paint();playbackTimer=setInterval(()=>{elapsed=(performance.now()-start)/1000;if(elapsed>=duration){elapsed=duration;stop()}else paint()},100)};paint()};
-const card=c=>'<div class="panel" style="padding:14px"><span class="pill">'+c.type+'</span><div style="margin:12px 0">'+art(c)+'</div><small>'+c.id+' · '+c.src+'</small><h3>'+c.text+'</h3><small>'+c.start+'–'+c.end+' s</small></div>';
-function render(){if(playbackTimer!==null){clearInterval(playbackTimer);playbackTimer=null}menu();const s=$("#screen");if(step===0){s.innerHTML='<span class="pill">预计算示例 · 无真实视频或 GPU 调用</span><h2 style="margin-top:12px">来源素材与字幕</h2><div class="cards">'+["A","B","C"].map(a=>'<div class="panel" style="padding:14px"><span class="tag">Source '+a+'</span><h3>素材 '+a+'</h3>'+clips.filter(c=>c.src==="素材 "+a).map(c=>'<p><small>'+c.start+'–'+c.end+'s</small> '+c.text+'</p>').join("")+'</div>').join("")+'</div>'+actions("查看语义资产");wire()}
-if(step===1){s.innerHTML='<h2>来源绑定的语义资产</h2><div class="cards">'+clips.map(card).join("")+'</div><div class="note">片段带有来源 ID、字幕证据及明确的时间区间。本示例使用原创文字和预置片段元数据。</div>'+actions("构建新组合");wire()}
-if(step===2){s.innerHTML='<h2>语义组合时间线</h2><div class="cards">'+["Hook","Product","CTA"].map((t,i)=>'<div><label for="c'+i+'">'+t+'</label><select id="c'+i+'">'+clips.map((c,j)=>c.type===t?'<option value="'+j+'">'+c.id+' · '+c.text+'</option>':"").join("")+'</select></div>').join("")+'</div><div class="storyboard"><div class="stage-view" id="preview-frame"></div><div class="stage-meta"><div><h3>分镜预览</h3><small>示意画面 · 非真实视频</small></div><button id="play">播放</button><small id="preview-time"></small><div class="clip-progress"><div id="preview-progress"></div></div><small>桥接候选未计入预览</small></div></div><div class="row" id="timeline"></div><div class="field"><label for="bridge">桥接预算</label><select id="bridge"><option value="0">不增加桥接</option><option value="1">最多 1 条桥接</option></select></div><div class="note" id="relation"></div>'+actions("人工审核");function timeline(){let cs=selected.map(i=>clips[i]);$("#timeline").innerHTML=cs.map(c=>'<div style="flex:'+ (c.end-c.start)+';min-width:75px;padding:14px 8px;background:#e5ebf5;border-radius:8px"><strong>'+c.type+'</strong><br><small>'+c.id+' · '+(c.end-c.start)+'s</small></div>').join("");$("#relation").textContent="组合时长 "+cs.reduce((a,c)=>a+c.end-c.start,0)+"s（不含桥接）。示例语义关系：通勤需求 → 产品事实 → 选择建议。"+(bridge?"候选桥接：先看看杯子的基本配置。":"不插入桥接片段。")}selected.forEach((j,i)=>{$("#c"+i).value=j;$("#c"+i).onchange=e=>{selected[i]=+e.target.value;review=false;unlocked=Math.min(unlocked,2);render()}});$("#bridge").value=bridge;$("#bridge").onchange=e=>{bridge=+e.target.value;review=false;unlocked=Math.min(unlocked,2);render()};timeline();preview();wire()}
-if(step===3){s.innerHTML='<h2>人工复核与交付约束</h2><div class="paper">'+selected.map(i=>'<p>'+clips[i].text+'</p>').join("")+(bridge?'<p>候选桥接：先看看杯子的基本配置。</p>':'')+'</div><label class="row"><input id="review" type="checkbox" style="width:auto" '+(review?"checked":"")+'>已检查语义顺序及素材来源</label><div class="note">正式工作流还需确认桥接素材、BGM、重叠阈值及最终 manifest。本演示不会执行 FFmpeg 或输出 MP4。</div>'+actions("查看输出清单");$("#review").onchange=e=>{review=e.target.checked;if(!review){unlocked=Math.min(unlocked,3);menu()}$("#next").disabled=!review};$("#next").disabled=!review;wire(()=>review)}
-if(step===4){let obj={demo:true,clips:selected.map(i=>clips[i]),bridge_budget:bridge,bridge_candidate:bridge?"先看看杯子的基本配置。":null,reviewed:review};s.innerHTML='<h2>可审计的组合清单</h2><pre style="white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f6fa;padding:18px;border-radius:10px">'+esc(JSON.stringify(obj,null,2))+'</pre><div class="actions"><button id="prev">上一步</button><button class="primary" id="save">下载示例 JSON</button></div>';$("#save").onclick=()=>download("demo-mix-manifest.json",JSON.stringify(obj,null,2),"application/json");wire()}}
-const localDefault=(v,a,b,current)=>v===a||v===b?current:v;const stateKey="rizet-demo-short-video-sales-workflow-lang";try{const st=JSON.parse(sessionStorage.getItem(stateKey)||"null");sessionStorage.removeItem(stateKey);if(st){step=st.step;unlocked=st.unlocked;selected=st.selected;bridge=st.bridge;review=st.review;}}catch{};for(const id of ["zh","en"]){$("#"+id).onclick=e=>{if($("#"+id).getAttribute("aria-current")==="true"){e.preventDefault();return}try{sessionStorage.setItem(stateKey,JSON.stringify(({step,unlocked,selected,bridge,review})))}catch{}}}
-render();
-</script></body></html>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    button, input, textarea { font-family: inherit; color: inherit; }
+    .tnum { font-variant-numeric: tabular-nums; }
+    :focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+    .table-app {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    .masthead {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 10px 20px; background: var(--paper-soft); border-bottom: 1px solid var(--line-strong);
+    }
+    .mast-left { display: flex; align-items: baseline; gap: 12px; }
+    .mast-kicker { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--brass-dark); }
+    .mast-title { margin: 0; font-family: var(--serif); font-size: 23px; font-weight: 400; color: var(--walnut-deep); }
+    .mast-right { display: flex; align-items: center; gap: 10px; }
+    .lang-seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 2px; overflow: hidden; }
+    .lang-seg a { padding: 4px 9px; font-family: var(--mono); font-size: 11px; text-decoration: none; color: var(--ink-2); }
+    .lang-seg a[aria-current="true"] { background: var(--walnut); color: var(--paper-soft); }
+    .repo-link { font-family: var(--mono); font-size: 11px; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+
+    /* Main 3-Column Assembly Desk */
+    .workspace {
+      display: grid;
+      grid-template-columns: 262px minmax(0, 1fr) 310px;
+      min-height: 0;
+      overflow: hidden;
+    }
+    .pane { display: flex; flex-direction: column; min-height: 0; overflow: hidden; }
+    .pane + .pane { border-left: 1px solid var(--line); }
+
+    .pane-head {
+      display: flex; align-items: baseline; justify-content: space-between;
+      padding: 10px 14px 8px; border-bottom: 1px solid var(--line);
+      background: rgba(250, 246, 238, 0.7);
+    }
+    .pane-title { font-size: 12px; font-weight: 600; color: var(--walnut-deep); }
+    .pane-code { font-family: var(--mono); font-size: 10px; letter-spacing: 0.12em; color: var(--ink-3); }
+
+    /* Left: Source Bin */
+    .bin-scroll {
+      flex: 1; overflow-y: auto; padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 10px;
+      background: var(--paper);
+    }
+
+    .bin-card {
+      border: 1px solid var(--line-strong);
+      background: var(--paper-soft);
+      padding: 9px 10px;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .bin-top { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 10px; }
+    .track-pill {
+      padding: 1px 6px; border: 1px solid var(--line-strong);
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.06em;
+    }
+    .track-pill.hook { border-color: var(--terracotta); color: var(--terracotta); }
+    .track-pill.product { border-color: var(--brass-dark); color: var(--brass-dark); }
+    .track-pill.cta { border-color: var(--olive); color: var(--olive); }
+    .track-pill.bridge { border-color: var(--walnut); color: var(--walnut); }
+
+    .bin-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+    .bin-sub { font-size: 11px; color: var(--ink-2); line-height: 1.4; }
+    .bin-foot { display: flex; justify-content: space-between; align-items: center; font-family: var(--mono); font-size: 10px; color: var(--ink-3); }
+
+    .btn {
+      height: 26px; padding: 0 9px; border: 1px solid var(--line-strong); border-radius: 2px;
+      background: var(--paper-soft); font-size: 11px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      transition: background 140ms var(--ease), border-color 140ms var(--ease);
+    }
+    .btn:hover:not(:disabled) { border-color: var(--walnut); background: #fff; }
+    .btn:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn.is-solid { background: var(--walnut); border-color: var(--walnut); color: var(--paper-soft); }
+    .btn.is-brass { background: var(--brass); border-color: var(--brass-dark); color: var(--walnut-deep); font-weight: 600; }
+
+    /* Center: Darkroom Video Monitor + 3-Track Timeline */
+    .center-col {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) 232px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    .monitor-bay {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: var(--dark-bay);
+      padding: 14px 18px 12px;
+      min-height: 0;
+      gap: 10px;
+    }
+
+    .stage-frame {
+      position: relative;
+      height: 100%;
+      max-height: 410px;
+      aspect-ratio: 9 / 16;
+      background: #0d0a08;
+      border: 1px solid rgba(212, 176, 115, 0.35);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #previewVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bridge-slate {
+      position: absolute;
+      inset: 0;
+      background: #231811;
+      color: var(--paper-soft);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      border: 10px solid #160e09;
+    }
+    .bridge-slate[hidden] { display: none; }
+    .bridge-slate span { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--brass-bright); margin-bottom: 10px; }
+    .bridge-slate p { margin: 0; font-family: var(--serif); font-size: 19px; line-height: 1.65; }
+
+    .subtitle-overlay {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 16px;
+      padding: 7px 10px;
+      background: rgba(20, 16, 13, 0.82);
+      border-left: 2px solid var(--brass-bright);
+      color: #faf6ee;
+      font-size: 12px;
+      line-height: 1.45;
+      pointer-events: none;
+    }
+
+    .monitor-hud {
+      position: absolute;
+      top: 10px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: rgba(223, 184, 119, 0.78);
+      pointer-events: none;
+    }
+
+    .transport-bar {
+      width: min(560px, 100%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--paper);
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+
+    .scrubber {
+      flex: 1;
+      accent-color: var(--brass-bright);
+      cursor: pointer;
+    }
+
+    /* Timeline Deck */
+    .timeline-deck {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid rgba(212, 176, 115, 0.25);
+      background: #211a15;
+      color: var(--paper);
+      padding: 10px 16px 12px;
+      gap: 8px;
+    }
+
+    .tl-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: rgba(243, 237, 226, 0.65);
+    }
+
+    .tl-tracks {
+      position: relative;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 0;
+    }
+
+    .tl-playhead {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--brass-bright);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .tl-playhead::before {
+      content: '';
+      position: absolute;
+      top: -4px;
+      left: -4px;
+      width: 10px;
+      height: 8px;
+      background: var(--brass-bright);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+    }
+
+    .tl-row {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      height: 36px;
+    }
+
+    .tl-lbl {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: rgba(243, 237, 226, 0.55);
+    }
+
+    .tl-lane {
+      position: relative;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(243, 237, 226, 0.1);
+    }
+
+    .tl-clip {
+      position: absolute;
+      top: 2px;
+      bottom: 2px;
+      border-radius: 2px;
+      padding: 0 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #faf6ee;
+      cursor: pointer;
+      overflow: hidden;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+    .tl-clip.hook { background: rgba(164, 77, 52, 0.78); }
+    .tl-clip.product { background: rgba(132, 100, 51, 0.85); }
+    .tl-clip.cta { background: rgba(88, 102, 71, 0.82); }
+    .tl-clip.bridge { background: rgba(83, 56, 39, 0.9); border-style: dashed; border-color: var(--brass-bright); }
+    .tl-clip.is-selected { border-color: #ffffff; box-shadow: 0 0 0 1px var(--brass-bright); }
+
+    /* Right: Inspector & Auditable Manifest */
+    .insp-scroll {
+      flex: 1; overflow-y: auto; padding: 12px 14px;
+      display: flex; flex-direction: column; gap: 12px;
+      background: var(--paper-soft);
+    }
+
+    .insp-box {
+      padding: 10px 11px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .insp-lbl { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; color: var(--ink-3); }
+    .insp-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; }
+    .insp-textarea {
+      width: 100%; min-height: 60px; padding: 7px 8px;
+      border: 1px solid var(--line-strong); border-radius: 2px;
+      background: var(--paper-soft); font-size: 12px; line-height: 1.5; resize: vertical;
+    }
+
+    .manifest-pre {
+      margin: 0;
+      padding: 10px;
+      background: #1d1612;
+      color: #e4d8c3;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      line-height: 1.48;
+      overflow: auto;
+      max-height: 220px;
+      border: 1px solid var(--walnut);
+    }
+
+    @media (max-width: 980px) {
+      .table-app { height: auto; min-height: 100vh; overflow: auto; }
+      .workspace { grid-template-columns: 1fr; overflow: visible; }
+      .pane + .pane { border-left: 0; border-top: 1px solid var(--line); }
+      .stage-frame { max-height: 360px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="table-app">
+    <header class="masthead">
+      <div class="mast-left">
+        <span class="mast-kicker">VIDEO WORKFLOW · CLIP ASSEMBLY TABLE</span>
+        <h1 class="mast-title">Short Video Sales Workflow</h1>
+      </div>
+      <div class="mast-right">
+        <div class="lang-seg"><a href="./" aria-current="true">中文</a><a href="en.html">EN</a></div>
+        <a href="https://github.com/rizetngan/short-video-sales-workflow" target="_blank" rel="noopener" class="repo-link">GitHub ↗</a>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- Left: Source Bin -->
+      <aside class="pane" aria-label="视频素材库">
+        <div class="pane-head">
+          <span class="pane-title">真实素材库</span>
+          <span class="pane-code">01 / SOURCE BIN</span>
+        </div>
+        <div class="bin-scroll" id="sourceBin"></div>
+      </aside>
+
+      <!-- Center: Monitor + 3-Track Timeline -->
+      <section class="pane center-col" aria-label="监看器与三轨时间线">
+        <div class="monitor-bay">
+          <div class="monitor-hud tnum">
+            <span id="hudClipName">MONITOR · READY</span>
+            <span id="hudClock">00:00.0 / 00:00.0</span>
+          </div>
+          <div class="stage-frame">
+            <video id="previewVideo" playsinline muted preload="auto"></video>
+            <div id="bridgeSlate" class="bridge-slate" hidden>
+              <span>BRIDGE INTERTITLE · 桥接过场卡</span>
+              <p id="bridgeText"></p>
+            </div>
+            <div class="subtitle-overlay" id="subtitleBox"></div>
+          </div>
+          <div class="transport-bar">
+            <button type="button" id="btnPlay" class="btn is-brass" style="min-width:68px;">播放</button>
+            <input id="playScrub" class="scrubber" type="range" min="0" max="1000" value="0" aria-label="时间轴播放头">
+            <span id="tcRead" class="tnum" style="min-width:86px;text-align:right;">00:00.0</span>
+          </div>
+        </div>
+
+        <div class="timeline-deck" aria-label="三轨剪辑时间线">
+          <div class="tl-head">
+            <span>TIMELINE · HOOK / PRODUCT / CTA + BRIDGE</span>
+            <span class="tnum" id="tlSummary">0 CLIPS · 0.0s</span>
+          </div>
+          <div class="tl-tracks" id="tlTracks">
+            <div class="tl-playhead" id="tlPlayhead" style="left:74px;"></div>
+            <div class="tl-row"><span class="tl-lbl">01 HOOK</span><div class="tl-lane" data-lane="hook"></div></div>
+            <div class="tl-row"><span class="tl-lbl">02 PROD</span><div class="tl-lane" data-lane="product"></div></div>
+            <div class="tl-row"><span class="tl-lbl">03 CTA</span><div class="tl-lane" data-lane="cta"></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Clip Inspector & FFmpeg Manifest -->
+      <aside class="pane" aria-label="片段裁切与剪辑清单">
+        <div class="pane-head">
+          <span class="pane-title">片段参数与清单</span>
+          <span class="pane-code">03 / INSPECTOR</span>
+        </div>
+        <div class="insp-scroll">
+          <div class="insp-box" id="inspectorBox"></div>
+          <div class="insp-box">
+            <div class="insp-row">
+              <span class="insp-lbl">FFMPEG MANIFEST (AUDITABLE JSON)</span>
+              <button type="button" id="btnExportManifest" class="btn is-solid">导出 JSON</button>
+            </div>
+            <pre class="manifest-pre tnum" id="manifestPre"></pre>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    const LIBRARY = [
+      { id: 'hook-commute',   track: 'hook',    file: 'clips/hook-commute.mp4',   dur: 4.0, name: '早高峰通勤随手拿取', subtitle: '早高峰塞进包里的水杯，最怕沉甸甸占地方。' },
+      { id: 'hook-desk',      track: 'hook',    file: 'clips/hook-desk.mp4',      dur: 4.0, name: '桌面杂乱痛点切入',   subtitle: '书桌不大，签字笔和随身杯堆成一团怎么收拾？' },
+      { id: 'product-detail', track: 'product', file: 'clips/product-detail.mp4', dur: 5.0, name: '500 mL 不锈钢与旋拧结构', subtitle: '不锈钢杯身配 500 mL 容量与旋拧杯盖，放桌面装包里都利落。' },
+      { id: 'cta-closing',    track: 'cta',     file: 'clips/cta-closing.mp4',    dur: 4.0, name: '行动引导与边界收尾', subtitle: '看看这几个基础规格，是否刚好贴合你的日常通勤节奏。' },
+      { id: 'bridge-card',    track: 'bridge',  file: null,                       dur: 2.2, name: '桥接过场字幕卡',     subtitle: '说回大家最关心的三个实际细节：容量、材质与杯盖结构。' },
+    ];
+
+    let seqUid = 1;
+    function makeClip(libId, inSec, outSec) {
+      const src = LIBRARY.find(x => x.id === libId);
+      return {
+        uid: seqUid++,
+        libId: src.id,
+        track: src.track,
+        file: src.file,
+        maxDur: src.dur,
+        inSec: inSec ?? 0,
+        outSec: outSec ?? src.dur,
+        name: src.name,
+        subtitle: src.subtitle,
+      };
+    }
+
+    const state = {
+      timeline: [
+        makeClip('hook-commute', 0, 3.2),
+        makeClip('bridge-card', 0, 2.0),
+        makeClip('product-detail', 0.4, 4.4),
+        makeClip('cta-closing', 0, 3.4),
+      ],
+      selectedUid: 1,
+      playing: false,
+      playhead: 0,
+    };
+
+    const videoEl = document.getElementById('previewVideo');
+    const bridgeSlate = document.getElementById('bridgeSlate');
+    const bridgeText = document.getElementById('bridgeText');
+    const subtitleBox = document.getElementById('subtitleBox');
+    const hudClipName = document.getElementById('hudClipName');
+    const hudClock = document.getElementById('hudClock');
+    const tcRead = document.getElementById('tcRead');
+    const playScrub = document.getElementById('playScrub');
+    const btnPlay = document.getElementById('btnPlay');
+
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const clipDur = c => Math.max(0.5, Number((c.outSec - c.inSec).toFixed(2)));
+    const totalDur = () => state.timeline.reduce((s, c) => s + clipDur(c), 0);
+    const fmtTc = s => `00:${String(Math.floor(s)).padStart(2, '0')}.${Math.floor((s % 1) * 10)}`;
+
+    function getRanges() {
+      let cursor = 0;
+      return state.timeline.map(c => {
+        const dur = clipDur(c);
+        const r = { clip: c, start: cursor, end: cursor + dur, dur };
+        cursor += dur;
+        return r;
+      });
+    }
+
+    function activeRangeAt(t) {
+      const ranges = getRanges();
+      if (!ranges.length) return null;
+      return ranges.find(r => t >= r.start && t < r.end) || ranges[ranges.length - 1];
+    }
+
+    let loadedFile = null;
+
+    function syncMonitorToPlayhead(seekVideo = true) {
+      const tot = Math.max(0.1, totalDur());
+      state.playhead = Math.max(0, Math.min(tot, state.playhead));
+      const ar = activeRangeAt(state.playhead);
+      hudClock.textContent = `${fmtTc(state.playhead)} / ${fmtTc(tot)}`;
+      tcRead.textContent = fmtTc(state.playhead);
+      playScrub.value = String(Math.round((state.playhead / tot) * 1000));
+
+      // Move brass playhead over the lane area (offset by 82px label+gap)
+      const tracksEl = document.getElementById('tlTracks');
+      const laneW = Math.max(100, tracksEl.clientWidth - 82);
+      document.getElementById('tlPlayhead').style.left = `${82 + (state.playhead / tot) * laneW}px`;
+
+      if (!ar) {
+        hudClipName.textContent = 'TIMELINE EMPTY';
+        subtitleBox.textContent = '请从左侧素材库添加视频片段';
+        bridgeSlate.hidden = true;
+        return;
+      }
+
+      const clip = ar.clip;
+      hudClipName.textContent = `${clip.track.toUpperCase()} · ${clip.name}`;
+      subtitleBox.textContent = clip.subtitle;
+
+      if (!clip.file) {
+        bridgeSlate.hidden = false;
+        bridgeText.textContent = clip.subtitle;
+        if (!videoEl.paused) videoEl.pause();
+      } else {
+        bridgeSlate.hidden = true;
+        const targetVideoTime = clip.inSec + (state.playhead - ar.start);
+        if (loadedFile !== clip.file) {
+          loadedFile = clip.file;
+          videoEl.src = clip.file;
+          videoEl.addEventListener('loadedmetadata', () => {
+            videoEl.currentTime = Math.min(videoEl.duration || clip.maxDur, targetVideoTime);
+            if (state.playing) videoEl.play().catch(() => {});
+          }, { once: true });
+        } else if (seekVideo || Math.abs(videoEl.currentTime - targetVideoTime) > 0.25) {
+          if (videoEl.readyState >= 1) {
+            videoEl.currentTime = Math.min(videoEl.duration || clip.maxDur, targetVideoTime);
+          }
+        }
+        if (state.playing && videoEl.paused && videoEl.readyState >= 2) {
+          videoEl.play().catch(() => {});
+        }
+      }
+    }
+
+    function renderBin() {
+      document.getElementById('sourceBin').innerHTML = LIBRARY.map(item => `
+        <article class="bin-card">
+          <div class="bin-top">
+            <span class="track-pill ${item.track}">${item.track.toUpperCase()}</span>
+            <span class="tnum">${item.dur.toFixed(1)}s</span>
+          </div>
+          <div class="bin-name">${esc(item.name)}</div>
+          <div class="bin-sub">${esc(item.subtitle)}</div>
+          <div class="bin-foot">
+            <span>${item.file ? item.file.split('/').pop() : 'INTERTITLE'}</span>
+            <button type="button" class="btn" data-add="${item.id}">+ 加入轨道</button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderTimeline() {
+      const tot = Math.max(0.1, totalDur());
+      document.getElementById('tlSummary').textContent = `${state.timeline.length} CLIPS · ${tot.toFixed(1)}s`;
+      document.querySelectorAll('.tl-lane').forEach(l => l.innerHTML = '');
+
+      const ranges = getRanges();
+      for (const r of ranges) {
+        const laneKey = r.clip.track === 'bridge' ? 'product' : r.clip.track;
+        const lane = document.querySelector(`.tl-lane[data-lane="${laneKey}"]`);
+        if (!lane) continue;
+        const leftPct = (r.start / tot) * 100;
+        const widthPct = Math.max(4, (r.dur / tot) * 100);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `tl-clip ${r.clip.track}${r.clip.uid === state.selectedUid ? ' is-selected' : ''}`;
+        btn.style.left = `${leftPct}%`;
+        btn.style.width = `calc(${widthPct}% - 2px)`;
+        btn.innerHTML = `<span>${esc(r.clip.name)}</span><span class="tnum" style="opacity:.75">${r.dur.toFixed(1)}s</span>`;
+        btn.addEventListener('click', () => {
+          state.selectedUid = r.clip.uid;
+          state.playhead = r.start + 0.05;
+          renderTimeline();
+          renderInspector();
+          syncMonitorToPlayhead(true);
+        });
+        lane.appendChild(btn);
+      }
+    }
+
+    function buildManifest() {
+      const ranges = getRanges();
+      return {
+        workflow: 'short-video-sales-workflow',
+        output_resolution: '1080x1920',
+        total_duration_sec: Number(totalDur().toFixed(2)),
+        segments: ranges.map((r, i) => ({
+          order: i + 1,
+          track: r.clip.track,
+          source: r.clip.file || 'generated-bridge-slate',
+          trim_in: Number(r.clip.inSec.toFixed(2)),
+          trim_out: Number(r.clip.outSec.toFixed(2)),
+          timeline_start: Number(r.start.toFixed(2)),
+          timeline_end: Number(r.end.toFixed(2)),
+          subtitle: r.clip.subtitle,
+        })),
+      };
+    }
+
+    function renderInspector() {
+      const box = document.getElementById('inspectorBox');
+      const idx = state.timeline.findIndex(c => c.uid === state.selectedUid);
+      const clip = state.timeline[idx];
+      if (!clip) {
+        box.innerHTML = `<span class="insp-lbl">未选中片段</span><p style="font-size:12px;color:var(--ink-2);margin:0;">点击时间线中的任意片段以调整裁切与字幕。</p>`;
+      } else {
+        box.innerHTML = `
+          <div class="insp-row">
+            <span class="insp-lbl">SELECTED CLIP · #${idx + 1}</span>
+            <span class="track-pill ${clip.track}">${clip.track.toUpperCase()}</span>
+          </div>
+          <div style="font-size:13px;font-weight:600;">${esc(clip.name)}</div>
+          <div class="insp-row">
+            <label style="font-size:11px;">入点 In (<span class="tnum" id="inVal">${clip.inSec.toFixed(1)}s</span>)</label>
+            <input id="inRange" type="range" min="0" max="${(clip.maxDur - 0.6).toFixed(1)}" step="0.1" value="${clip.inSec}" style="width:130px;accent-color:var(--brass-dark);">
+          </div>
+          <div class="insp-row">
+            <label style="font-size:11px;">出点 Out (<span class="tnum" id="outVal">${clip.outSec.toFixed(1)}s</span>)</label>
+            <input id="outRange" type="range" min="0.6" max="${clip.maxDur.toFixed(1)}" step="0.1" value="${clip.outSec}" style="width:130px;accent-color:var(--brass-dark);">
+          </div>
+          <div>
+            <div class="insp-lbl" style="margin-bottom:4px;">同步字幕 / 口播词</div>
+            <textarea id="subEdit" class="insp-textarea">${esc(clip.subtitle)}</textarea>
+          </div>
+          <div class="insp-row">
+            <div style="display:flex;gap:5px;">
+              <button type="button" id="btnMoveL" class="btn" ${idx === 0 ? 'disabled' : ''}>← 前移</button>
+              <button type="button" id="btnMoveR" class="btn" ${idx === state.timeline.length - 1 ? 'disabled' : ''}>后移 →</button>
+            </div>
+            <button type="button" id="btnRemoveClip" class="btn" ${state.timeline.length <= 1 ? 'disabled' : ''}>移出轨道</button>
+          </div>
+        `;
+        document.getElementById('inRange').addEventListener('input', e => {
+          const v = Number(e.target.value);
+          clip.inSec = Math.min(v, clip.outSec - 0.5);
+          document.getElementById('inVal').textContent = `${clip.inSec.toFixed(1)}s`;
+          renderTimeline();
+          renderManifest();
+          syncMonitorToPlayhead(true);
+        });
+        document.getElementById('outRange').addEventListener('input', e => {
+          const v = Number(e.target.value);
+          clip.outSec = Math.max(v, clip.inSec + 0.5);
+          document.getElementById('outVal').textContent = `${clip.outSec.toFixed(1)}s`;
+          renderTimeline();
+          renderManifest();
+          syncMonitorToPlayhead(true);
+        });
+        document.getElementById('subEdit').addEventListener('input', e => {
+          clip.subtitle = e.target.value;
+          renderManifest();
+          syncMonitorToPlayhead(false);
+        });
+        document.getElementById('btnMoveL').addEventListener('click', () => {
+          if (idx > 0) {
+            [state.timeline[idx - 1], state.timeline[idx]] = [state.timeline[idx], state.timeline[idx - 1]];
+            renderAll();
+          }
+        });
+        document.getElementById('btnMoveR').addEventListener('click', () => {
+          if (idx < state.timeline.length - 1) {
+            [state.timeline[idx + 1], state.timeline[idx]] = [state.timeline[idx], state.timeline[idx + 1]];
+            renderAll();
+          }
+        });
+        document.getElementById('btnRemoveClip').addEventListener('click', () => {
+          if (state.timeline.length <= 1) return;
+          state.timeline.splice(idx, 1);
+          state.selectedUid = state.timeline[Math.max(0, idx - 1)].uid;
+          renderAll();
+        });
+      }
+      renderManifest();
+    }
+
+    function renderManifest() {
+      document.getElementById('manifestPre').textContent = JSON.stringify(buildManifest(), null, 2);
+    }
+
+    function renderAll() {
+      renderTimeline();
+      renderInspector();
+      syncMonitorToPlayhead(true);
+    }
+
+    document.getElementById('sourceBin').addEventListener('click', e => {
+      const btn = e.target.closest('[data-add]');
+      if (!btn) return;
+      const nc = makeClip(btn.dataset.add);
+      state.timeline.push(nc);
+      state.selectedUid = nc.uid;
+      renderAll();
+    });
+
+    btnPlay.addEventListener('click', () => {
+      state.playing = !state.playing;
+      btnPlay.textContent = state.playing ? '暂停' : '播放';
+      if (state.playing) {
+        if (state.playhead >= totalDur() - 0.05) state.playhead = 0;
+        syncMonitorToPlayhead(true);
+      } else {
+        videoEl.pause();
+      }
+    });
+
+    playScrub.addEventListener('input', e => {
+      state.playhead = (Number(e.target.value) / 1000) * totalDur();
+      syncMonitorToPlayhead(true);
+    });
+
+    document.getElementById('btnExportManifest').addEventListener('click', () => {
+      const txt = JSON.stringify(buildManifest(), null, 2);
+      const a = document.createElement('a');
+      a.download = 'short-video-manifest.json';
+      a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' }));
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 500);
+    });
+
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && window.parent !== window) {
+        window.parent.postMessage({ type: 'rizet-demo-close' }, '*');
+      }
+    });
+
+    let lastT = performance.now();
+    function tick(now) {
+      requestAnimationFrame(tick);
+      if (document.hidden) { lastT = now; return; }
+      const dt = Math.min(0.05, (now - lastT) / 1000);
+      lastT = now;
+      if (state.playing) {
+        state.playhead += dt;
+        const tot = totalDur();
+        if (state.playhead >= tot) {
+          state.playhead = 0;
+          syncMonitorToPlayhead(true);
+        } else {
+          syncMonitorToPlayhead(false);
+        }
+      }
+    }
+    requestAnimationFrame(tick);
+
+    renderBin();
+    renderAll();
+  </script>
+</body>
+</html>
